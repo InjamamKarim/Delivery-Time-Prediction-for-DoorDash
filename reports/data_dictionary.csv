@@ -1,0 +1,14 @@
+column,dtype,missing_count,missing_pct,summary,known_at_placement,imputation_strategy
+order_id,int64,0,0.0,"[700001.00, 710000.00] (med=704969.50)",Known at placement,"None required (unique identifier, excluded from model features)."
+order_placed_at,datetime64[us],0,0.0,2025-03-01 10:00:00 to 2025-08-31 23:42:00,Known at placement,None required (converted to cyclical hour/dow/month encodings).
+restaurant_id,int64,0,0.0,"[1.00, 160.00] (med=81.00)",Known at placement,None required (identifier; not used directly to prevent ID overfitting).
+cuisine,str,0,0.0,"8 unique (thai, pizza, indian, mexican)",Known at placement,Most frequent category inside training ColumnTransformer (0% missing observed).
+restaurant_avg_prep_minutes,float64,0,0.0,"[5.00, 22.30] (med=13.40)",Historical rolling/static average known at placement (tested for staleness),IterativeImputer inside pipeline if missing (0% missing observed).
+city_zone,str,0,0.0,"5 unique (downtown, midtown, uptown, suburbs_south)",Known at placement,Most frequent category inside training ColumnTransformer (0% missing observed).
+distance_km,float64,0,0.0,"[0.60, 13.30] (med=2.90)",Known at placement (route distance),IterativeImputer inside pipeline if missing (0% missing observed).
+items_count,int64,0,0.0,"[1.00, 8.00] (med=2.00)",Known at placement,IterativeImputer inside pipeline if missing (0% missing observed).
+order_subtotal,float64,0,0.0,"[8.00, 127.64] (med=27.39)",Known at placement,IterativeImputer inside pipeline if missing (0% missing observed).
+courier_vehicle,str,0,0.0,"3 unique (scooter, bike, car)",Assigned at placement per problem specification,Most frequent category inside training ColumnTransformer (0% missing observed).
+courier_trips_completed,float64,329,4.11,"[1.00, 45151.00] (med=147.00)",Assigned courier tenure at placement,Missingness indicator checked + IterativeImputer on train fold only (MCAR verified).
+weather,str,228,2.85,"4 unique (clear, cloudy, rain, heavy_rain)",Observed weather condition at placement,Missingness indicator checked + explicit 'missing' or most-frequent imputation on train fold only.
+delivery_minutes,int64,0,0.0,"[8.00, 139.00] (med=31.00)",Post-delivery outcome (target),"Target variable; data errors dropped, impossible rows flagged/dropped in train."
