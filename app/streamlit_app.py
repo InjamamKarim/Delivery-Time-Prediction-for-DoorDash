@@ -1,4 +1,4 @@
-"""Phase 10: Interactive Streamlit Decision & Explainability Dashboard."""
+"""Interactive Executive & ML Engineering Decision Console for DoorDash ETA Prediction."""
 
 from __future__ import annotations
 
@@ -12,12 +12,14 @@ import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
 
+from src.economics import analytical_newsvendor_quantile, compute_order_economics
+
 ROOT_DIR = Path(__file__).resolve().parent.parent
 REPORTS_DIR = ROOT_DIR / "reports"
 ARTIFACTS_DIR = REPORTS_DIR / "artifacts"
 
 st.set_page_config(
-    page_title="DoorDash ETA Decision & SHAP Explorer",
+    page_title="DoorDash ETA — Executive P&L & ML Engineering Console",
     layout="wide",
     initial_sidebar_state="expanded",
 )
@@ -36,10 +38,10 @@ def load_dashboard_data():
 
 
 def main() -> None:
-    st.title("DoorDash Delivery-Time Prediction: Decision & Explainability Console")
+    st.title("DoorDash Delivery-Time Prediction: Executive P&L & ML Engineering Console")
     st.caption(
-        "Pre-placement ETA prediction, asymmetric promise calibration (tau=0.8), "
-        "CQR 80% uncertainty intervals, and SHAP audit on the July temporal validation split."
+        "Physics-structured ETA prediction, Newsvendor asymmetric promise optimization, "
+        "Mondrian (weather-stratified) CQR intervals, MLOps latency/drift audit, and SHAP explainability."
     )
 
     if not (ARTIFACTS_DIR / "val_predictions_and_meta.csv").exists():
@@ -54,42 +56,207 @@ def main() -> None:
     order_ids = shap_npz["order_ids"]
     order_to_idx: Dict[int, int] = {int(oid): i for i, oid in enumerate(order_ids)}
 
-    # Sidebar KPI summary
-    july_m = model_results["july_validation_metrics"]
-    cqr_m = model_results["uncertainty_quantification"]
-    st.sidebar.header("Validation Snapshot (July)")
-    st.sidebar.metric("HistGBR MAE", f"{july_m['model_b_histgbr_l1']['mae']['estimate']:.2f} min")
-    st.sidebar.metric("Physics Baseline MAE", f"{july_m['baseline_physics']['mae']['estimate']:.2f} min")
-    st.sidebar.metric("Mean Baseline MAE", f"{july_m['baseline_mean']['mae']['estimate']:.2f} min")
+    # Sidebar Executive KPIs
+    aug_m = model_results["august_holdout_metrics"]
+    uq_m = model_results["uncertainty_quantification"]
+    econ_m = model_results["business_unit_economics"]
+    opt_tau = econ_m["quantile_sweep"]["selected_optimal_tau"]
+    base_1m = econ_m["august_strategy_comparison"]["Flat Mean (Status Quo)"]["total_cost_per_1m_orders_usd"]
+    opt_1m = econ_m["august_strategy_comparison"][f"Optimal Promise (τ*={opt_tau:.2f})"]["total_cost_per_1m_orders_usd"]
+
+    st.sidebar.header("Executive Snapshot (Aug Holdout)")
     st.sidebar.metric(
-        "August Holdout CQR Coverage",
-        f"{100.0 * cqr_m['august_cqr_80pct_pi']['coverage']:.1f}%",
-        help="Target nominal coverage is 80.0%",
+        "Champion MAE (Physics-Huber)",
+        f"{aug_m['model_a_physics_huber']['mae']['estimate']:.2f} min",
+        delta=f"{aug_m['model_a_physics_huber']['mae']['estimate'] - aug_m['baseline_mean']['mae']['estimate']:.2f}m vs Mean",
+        delta_color="inverse",
+    )
+    st.sidebar.metric(
+        "Annualized P&L Lift (per 1M Orders)",
+        f"${(base_1m - opt_1m):,.0f}",
+        help=f"Out-of-sample savings at profit-optimal promise tau*={opt_tau:.2f} vs Flat Mean status quo.",
+    )
+    st.sidebar.metric(
+        "Severe SLA Breaches (>10m Late)",
+        f"{100.0 * econ_m['august_strategy_comparison'][f'Optimal Promise (τ*={opt_tau:.2f})']['severe_sla_breach_rate_gt_10m']:.2f}%",
+        delta=f"Down from {100.0 * econ_m['august_strategy_comparison']['Flat Mean (Status Quo)']['severe_sla_breach_rate_gt_10m']:.1f}%",
+        delta_color="inverse",
+    )
+    st.sidebar.metric(
+        "Mondrian CQR 80% Coverage",
+        f"{100.0 * uq_m['august_mondrian_cqr_80pct_pi']['coverage']:.1f}%",
+        help=f"Width: {uq_m['august_mondrian_cqr_80pct_pi']['mean_width']:.2f} min (Target 80.0%)",
     )
 
-    tab1, tab2, tab3 = st.tabs(
-        ["Order-Level Explainer", "Global Dashboard", "Error Explorer"]
+    tab_exec, tab_pareto, tab_order, tab_global, tab_errors = st.tabs(
+        [
+            "1. Executive P&L Simulator",
+            "2. Model Tier Pareto & MLOps",
+            "3. Order-Level Explainer",
+            "4. Physics, Mondrian CQR & Drift",
+            "5. Incident Taxonomy & Myth-Busting",
+        ]
     )
 
     # ------------------------------------------------------------------
-    # Tab 1: Order-level explainer
+    # Tab 1: Executive P&L & Decision Theory Simulator
     # ------------------------------------------------------------------
-    with tab1:
-        st.subheader("Order-Level Prediction, 80% CQR Interval & Local SHAP Waterfall")
+    with tab_exec:
+        st.subheader("Boardroom Unit-Economics Simulator (Newsvendor Asymmetric Loss)")
+        st.markdown(
+            "Adjust DoorDash operational cost assumptions below to recompute live **$/1M orders P&L impact**, "
+            "**optimal checkout ETA quantile** ($\\tau^* = c_{\\text{late}} / (c_{\\text{late}} + c_{\\text{pad}})$), "
+            "and **annual metro-scale ROI** on validation orders."
+        )
+        s1, s2, s3, s4 = st.columns(4)
+        with s1:
+            c_pad = st.slider("Checkout Padding Cost ($/min)", 0.010, 0.060, 0.025, 0.005)
+        with s2:
+            c_late = st.slider("Mild Lateness Cost ($/min)", 0.030, 0.200, 0.080, 0.010)
+        with s3:
+            c_sla = st.slider("Severe SLA (>10m) Penalty ($)", 1.50, 10.00, 4.50, 0.50)
+        with s4:
+            annual_millions = st.slider("Annual Metro Volume (M orders)", 1, 100, 20, 1)
+
+        live_cfg = {
+            "cost_per_pad_min": c_pad,
+            "cost_per_late_min": c_late,
+            "severe_sla_minutes": 10.0,
+            "severe_sla_penalty_usd": c_sla,
+            "moderate_late_minutes": 5.0,
+        }
+        y_val_arr = val_df["actual_minutes"].to_numpy()
+        flat_mean_val = np.full_like(y_val_arr, y_val_arr.mean())
+        pt_champ_val = val_df["champion_predicted_minutes"].to_numpy() if "champion_predicted_minutes" in val_df.columns else val_df["predicted_minutes"].to_numpy()
+
+        tau_candidates = [0.5, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9]
+        live_rows = []
+        for tau in tau_candidates:
+            col = f"q_{tau:.1f}" if abs(tau * 10 - round(tau * 10)) < 1e-9 else f"q_{tau:.2f}"
+            if col in val_df.columns:
+                ev = compute_order_economics(y_val_arr, val_df[col].to_numpy(), config=live_cfg)
+                ev["tau"] = tau
+                live_rows.append(ev)
+        live_df = pd.DataFrame(live_rows)
+        best_live = live_df.loc[live_df["total_cost_per_order_usd"].idxmin()]
+        base_live = compute_order_economics(y_val_arr, flat_mean_val, config=live_cfg)
+        pt_live = compute_order_economics(y_val_arr, pt_champ_val, config=live_cfg)
+
+        savings_1m = base_live["total_cost_per_1m_orders_usd"] - best_live["total_cost_per_1m_orders_usd"]
+        k1, k2, k3, k4 = st.columns(4)
+        k1.metric("Analytical Newsvendor τ*", f"{analytical_newsvendor_quantile(c_late, c_pad):.2f}")
+        k2.metric("Live Optimal Promise τ*", f"{best_live['tau']:.2f}")
+        k3.metric("Savings per 1M Orders", f"${savings_1m:,.0f}")
+        k4.metric(f"Annualized Value ({annual_millions}M ord)", f"${savings_1m * annual_millions / 1e6:,.2f}M / yr")
+
+        p1, p2 = st.columns(2)
+        with p1:
+            fig_u = px.line(
+                live_df,
+                x="tau",
+                y="total_cost_per_1m_orders_usd",
+                markers=True,
+                title="Live Asymmetric Cost Curve ($ per 1M Orders vs. Promise Quantile τ)",
+                labels={"tau": "Customer-Facing ETA Quantile (τ)", "total_cost_per_1m_orders_usd": "Total Cost ($ / 1M Orders)"},
+            )
+            fig_u.add_vline(x=float(best_live["tau"]), line_dash="dash", line_color="red")
+            st.plotly_chart(fig_u, use_container_width=True)
+
+        with p2:
+            st.markdown("#### August Holdout CFO Sensitivity Matrix (3×3 Stress Test)")
+            sens_df = pd.DataFrame(econ_m["cfo_sensitivity_matrix"])[
+                [
+                    "conversion_scenario",
+                    "sla_scenario",
+                    "savings_vs_baseline_per_1m_usd",
+                    "savings_vs_point_l1_per_1m_usd",
+                ]
+            ].copy()
+            sens_df["savings_vs_baseline_per_1m_usd"] = sens_df["savings_vs_baseline_per_1m_usd"].map(lambda v: f"${v:,.0f}")
+            sens_df["savings_vs_point_l1_per_1m_usd"] = sens_df["savings_vs_point_l1_per_1m_usd"].map(lambda v: f"${v:,.0f}")
+            st.dataframe(sens_df, use_container_width=True, hide_index=True)
+
+    # ------------------------------------------------------------------
+    # Tab 2: Model Tier Pareto & MLOps Production Readiness
+    # ------------------------------------------------------------------
+    with tab_pareto:
+        st.subheader("Cost-Effective ML Architecture: Accuracy vs. Latency, Memory & Noise Floor")
+        bench_df = pd.DataFrame(model_results["mlops_readiness"]["model_tier_efficiency_benchmarks"])
+        floor_m = model_results["bayes_noise_floor"]
+
+        b1, b2, b3 = st.columns(3)
+        b1.metric("Normal-Regime Residual SD", f"{floor_m['normal_regime_residual_sd_min']:.2f} min")
+        b2.metric("Gaussian Bayes MAE Floor", f"{floor_m['theoretical_gaussian_mae_floor_min']:.2f} min")
+        b3.metric("Champion Non-Incident Aug MAE", f"{floor_m['champion_august_non_incident_mae_min']:.2f} min")
+
+        fig_par = px.scatter(
+            bench_df,
+            x="single_order_p99_ms",
+            y="august_mae",
+            size="artifact_size_kb",
+            color="short_label",
+            text="short_label",
+            log_x=True,
+            title="August Holdout MAE vs. Single-Order p99 Latency (Bubble Size = Model Artifact KB)",
+            labels={"single_order_p99_ms": "Single-Order p99 Latency (ms, log scale)", "august_mae": "August Holdout MAE (min)"},
+        )
+        fig_par.add_hline(
+            y=floor_m["theoretical_gaussian_mae_floor_min"],
+            line_dash="dash",
+            line_color="red",
+            annotation_text="Theoretical Gaussian Noise Floor",
+        )
+        fig_par.update_traces(textposition="top center")
+        st.plotly_chart(fig_par, use_container_width=True)
+
+        st.dataframe(
+            bench_df[
+                [
+                    "model",
+                    "july_mae",
+                    "august_mae",
+                    "single_order_p50_ms",
+                    "single_order_p99_ms",
+                    "throughput_orders_per_sec",
+                    "artifact_size_kb",
+                    "fit_seconds",
+                ]
+            ].round(3),
+            use_container_width=True,
+            hide_index=True,
+        )
+
+        st.markdown("### Online Rollout Blueprint: SUTVA-Safe Switchback A/B Power Analysis")
+        sb = model_results["mlops_readiness"]["switchback_ab_experiment_design"]
+        sb1, sb2, sb3 = st.columns(3)
+        sb1.metric("Randomization Unit", "1h × Zone Switchback")
+        sb2.metric("Cluster Design Effect (VIF)", f"{sb['design_effect_vif']:.2f}×")
+        sb3.metric(
+            "Required Runtime (MAE MDE=0.20m)",
+            f"{sb['mae_experiment']['estimated_days_across_5_zones_14h_day']} days",
+            help=f"{sb['mae_experiment']['switchback_orders_per_arm']:,} orders/arm across 5 city zones",
+        )
+
+    # ------------------------------------------------------------------
+    # Tab 3: Order-level explainer
+    # ------------------------------------------------------------------
+    with tab_order:
+        st.subheader("Order-Level Prediction, Optimal Promise, Mondrian CQR & Local SHAP")
         col_filter, col_pick = st.columns([1, 2])
         with col_filter:
             filter_mode = st.radio(
                 "Filter validation orders",
-                ["All July Orders", "Top-10 Largest Residuals", "Outside 80% Interval"],
+                ["All July Orders", "Top-10 Largest Residuals", "Outside 80% Mondrian Interval"],
             )
+
+        lo_col = "pi80_low_mondrian" if "pi80_low_mondrian" in val_df.columns else "pi80_low_cqr"
+        hi_col = "pi80_high_mondrian" if "pi80_high_mondrian" in val_df.columns else "pi80_high_cqr"
 
         if filter_mode == "Top-10 Largest Residuals":
             top_ids = [r["order_id"] for r in model_results["shap_explainability"]["top10_errors"]]
             candidate_df = val_df[val_df["order_id"].isin(top_ids)].sort_values("abs_error", ascending=False)
-        elif filter_mode == "Outside 80% Interval":
-            outside = (val_df["actual_minutes"] < val_df["pi80_low_cqr"]) | (
-                val_df["actual_minutes"] > val_df["pi80_high_cqr"]
-            )
+        elif filter_mode == "Outside 80% Mondrian Interval":
+            outside = (val_df["actual_minutes"] < val_df[lo_col]) | (val_df["actual_minutes"] > val_df[hi_col])
             candidate_df = val_df[outside].sort_values("abs_error", ascending=False)
         else:
             candidate_df = val_df.sort_values("order_id")
@@ -100,7 +267,7 @@ def main() -> None:
                 options=candidate_df["order_id"].tolist(),
                 format_func=lambda oid: (
                     f"Order {oid} | actual={val_df.loc[val_df['order_id']==oid, 'actual_minutes'].iloc[0]:.0f}m "
-                    f"| pred={val_df.loc[val_df['order_id']==oid, 'predicted_minutes'].iloc[0]:.1f}m"
+                    f"| champion={val_df.loc[val_df['order_id']==oid, 'champion_predicted_minutes' if 'champion_predicted_minutes' in val_df.columns else 'predicted_minutes'].iloc[0]:.1f}m"
                 ),
             )
 
@@ -108,13 +275,15 @@ def main() -> None:
         idx = order_to_idx[int(selected_oid)]
         sv = shap_values[idx]
         x_row = X_trans[idx]
+        champ_pred = row["champion_predicted_minutes"] if "champion_predicted_minutes" in val_df.columns else row["predicted_minutes"]
+        opt_pred = row["optimal_promise_minutes"] if "optimal_promise_minutes" in val_df.columns else row["q_0.8"]
 
         m1, m2, m3, m4, m5 = st.columns(5)
         m1.metric("Actual Time", f"{row['actual_minutes']:.1f} min")
-        m2.metric("Point Prediction", f"{row['predicted_minutes']:.1f} min", delta=f"{row['actual_minutes'] - row['predicted_minutes']:+.1f}m actual-pred")
-        m3.metric("Conservative ETA (tau=0.8)", f"{row['q_0.8']:.1f} min")
-        m4.metric("80% CQR Interval", f"[{row['pi80_low_cqr']:.1f}, {row['pi80_high_cqr']:.1f}]")
-        inside = row["pi80_low_cqr"] <= row["actual_minutes"] <= row["pi80_high_cqr"]
+        m2.metric("Champion Point ETA", f"{champ_pred:.1f} min", delta=f"{row['actual_minutes'] - champ_pred:+.1f}m err")
+        m3.metric(f"Optimal Promise (τ*={opt_tau:.2f})", f"{opt_pred:.1f} min")
+        m4.metric("80% Mondrian CQR", f"[{row[lo_col]:.1f}, {row[hi_col]:.1f}]")
+        inside = row[lo_col] <= row["actual_minutes"] <= row[hi_col]
         m5.metric("Inside 80% Interval", "Yes" if inside else "No")
 
         st.markdown(
@@ -124,182 +293,140 @@ def main() -> None:
             f"Weather: `{row['weather'] if pd.notna(row['weather']) else 'missing'}`"
         )
 
-        # Waterfall Plotly chart (top 12 absolute contributors + remaining sum)
         order = np.argsort(np.abs(sv))[::-1]
         top_k = order[:12]
         other_sum = float(sv[order[12:]].sum()) if len(order) > 12 else 0.0
-
         wf_names = [f"{feature_names[k]} ({x_row[k]:.2f})" for k in top_k]
         wf_vals = [float(sv[k]) for k in top_k]
         if len(order) > 12:
             wf_names.append("Other features")
             wf_vals.append(other_sum)
 
-        # Reverse so largest impact is at top
         wf_names_rev = wf_names[::-1]
         wf_vals_rev = wf_vals[::-1]
-        colors = ["#d62728" if v > 0 else "#1f77b4" for v in wf_vals_rev]
-
         wf_fig = go.Figure(
             go.Bar(
                 x=wf_vals_rev,
                 y=wf_names_rev,
                 orientation="h",
-                marker_color=colors,
+                marker_color=["#d62728" if v > 0 else "#1f77b4" for v in wf_vals_rev],
                 text=[f"{v:+.2f}m" for v in wf_vals_rev],
                 textposition="outside",
             )
         )
         wf_fig.update_layout(
-            title=f"Local SHAP Contributions (Base E[f(X)] = {base_value:.2f} min -> Model Output = {base_value + sv.sum():.2f} min)",
+            title=f"Local SHAP Contributions (GBDT Challenger: Base {base_value:.2f}m -> {base_value + sv.sum():.2f}m)",
             xaxis_title="SHAP contribution (minutes)",
-            height=460,
+            height=450,
             margin=dict(l=220, r=40, t=55, b=40),
         )
         st.plotly_chart(wf_fig, use_container_width=True)
-        st.caption("Disclaimer: SHAP values describe the trained model's predictions, not causal intervention effects.")
 
     # ------------------------------------------------------------------
-    # Tab 2: Global dashboard
+    # Tab 4: Global Physics, Mondrian CQR & PSI Drift Monitor
     # ------------------------------------------------------------------
-    with tab2:
-        st.subheader("Global SHAP Importance, Dependence & Spatial-Temporal MAE")
+    with tab_global:
+        st.subheader("Spatial-Modal Speed Physics, Subgroup Calibration & Production Drift")
         c1, c2 = st.columns(2)
-
         with c1:
-            mean_abs = np.abs(shap_values).mean(axis=0)
-            top_idx = np.argsort(mean_abs)[::-1][:15]
-            beeswarm_rows = []
-            rng = np.random.default_rng(42)
-            sample_rows = rng.choice(len(val_df), size=min(600, len(val_df)), replace=False)
-            for rank_pos, j in enumerate(top_idx[::-1]):
-                fname = feature_names[j]
-                fvals = X_trans[sample_rows, j]
-                f_min, f_max = np.min(fvals), np.max(fvals)
-                norm_val = (fvals - f_min) / (f_max - f_min + 1e-9)
-                y_jitter = rank_pos + rng.uniform(-0.26, 0.26, size=len(sample_rows))
-                for r_i, s_i in enumerate(sample_rows):
-                    beeswarm_rows.append(
-                        {
-                            "feature": fname,
-                            "y_pos": float(y_jitter[r_i]),
-                            "shap_value": float(shap_values[s_i, j]),
-                            "feature_norm": float(norm_val[r_i]),
-                        }
-                    )
-            bs_df = pd.DataFrame(beeswarm_rows)
-            bs_scatter = go.Figure(
-                go.Scatter(
-                    x=bs_df["shap_value"],
-                    y=bs_df["y_pos"],
-                    text=bs_df["feature"],
-                    hovertemplate="<b>%{text}</b><br>SHAP: %{x:+.2f}m<extra></extra>",
-                    mode="markers",
-                    marker=dict(
-                        size=5,
-                        opacity=0.6,
-                        color=bs_df["feature_norm"],
-                        colorscale="RdBu_r",
-                        colorbar=dict(title="Feature Value (scaled)"),
-                    ),
+            zv_dict = eda_stats["phase_1_4_geometry_temporal_staleness"].get("zone_vehicle_median_speed_kmh", {})
+            if zv_dict:
+                zv_df = pd.DataFrame(zv_dict).T
+                fig_zv = px.imshow(
+                    zv_df,
+                    text_auto=".1f",
+                    color_continuous_scale="YlGnBu",
+                    title="Median Effective Speed (km/h): City Zone × Vehicle",
+                    labels=dict(x="Vehicle", y="City Zone", color="Speed (km/h)"),
                 )
-            )
-            bs_scatter.update_layout(
-                title="Global SHAP Beeswarm (Top 15 Features, Sample n=600)",
-                xaxis_title="SHAP value (impact on predicted minutes)",
-                yaxis=dict(
-                    tickmode="array",
-                    tickvals=list(range(len(top_idx))),
-                    ticktext=[feature_names[j] for j in top_idx[::-1]],
-                ),
-                height=520,
-                margin=dict(l=180),
-            )
-            st.plotly_chart(bs_scatter, use_container_width=True)
+                st.plotly_chart(fig_zv, use_container_width=True)
 
         with c2:
-            val_heat = val_df.copy()
-            val_heat["hour_bucket"] = pd.cut(
-                pd.to_datetime(val_heat["order_placed_at"]).dt.hour,
-                bins=[9, 11, 14, 17, 21, 24],
-                labels=["10-11", "12-14 (Lunch)", "15-17", "18-21 (Dinner)", "22-23"],
+            sub_w = pd.DataFrame(uq_m["august_subgroup_calibration"]["weather"])
+            fig_mcqr = go.Figure()
+            fig_mcqr.add_trace(
+                go.Bar(name="Marginal CQR", x=sub_w["slice_value"], y=100.0 * sub_w["marginal_cqr_coverage"], marker_color="#4c78a8")
             )
-            piv = val_heat.pivot_table(
-                index="city_zone",
-                columns="hour_bucket",
-                values="abs_error",
-                aggfunc="mean",
-                observed=False,
+            if "mondrian_cqr_coverage" in sub_w.columns:
+                fig_mcqr.add_trace(
+                    go.Bar(name="Mondrian CQR", x=sub_w["slice_value"], y=100.0 * sub_w["mondrian_cqr_coverage"], marker_color="#2ca02c")
+                )
+            fig_mcqr.add_hline(y=80.0, line_dash="dash", line_color="red")
+            fig_mcqr.update_layout(
+                barmode="group",
+                title="August Holdout Coverage by Weather: Marginal vs. Mondrian CQR",
+                yaxis_title="Empirical 80% Coverage (%)",
+                yaxis_range=[55, 95],
             )
-            hm_fig = px.imshow(
-                piv,
-                text_auto=".2f",
-                color_continuous_scale="YlOrRd",
-                title="Validation MAE Heatmap (min): City Zone x Hour Bucket",
-                labels=dict(x="Hour Bucket", y="City Zone", color="MAE (min)"),
-            )
-            hm_fig.update_layout(height=520)
-            st.plotly_chart(hm_fig, use_container_width=True)
+            st.plotly_chart(fig_mcqr, use_container_width=True)
 
-        st.markdown("### SHAP Dependence Explorer")
-        d1, d2 = st.columns(2)
-        default_x = feature_names.index("distance_km") if "distance_km" in feature_names else 0
-        default_c = feature_names.index("is_bad_weather") if "is_bad_weather" in feature_names else 1
-        with d1:
-            dep_feat = st.selectbox("Primary feature", feature_names, index=default_x)
-        with d2:
-            color_feat = st.selectbox("Color interaction feature", feature_names, index=default_c)
+        st.markdown("### Production Covariate Drift Monitor (PSI vs. March–June Training Reference)")
+        drift_tabs = st.columns(3)
+        for col_ui, split_key in zip(drift_tabs, ["july_validation", "august_holdout", "deliveries_test"]):
+            d_info = model_results["mlops_readiness"]["covariate_drift_psi_ks"][split_key]
+            with col_ui:
+                st.metric(
+                    f"{split_key} Max PSI",
+                    f"{d_info['max_psi']:.4f}",
+                    delta=d_info["overall_status"].upper(),
+                    delta_color="off",
+                )
+                st.dataframe(
+                    pd.DataFrame(d_info["features"])[["feature", "psi", "status"]].round(4),
+                    use_container_width=True,
+                    hide_index=True,
+                )
 
-        j_x = feature_names.index(dep_feat)
-        j_c = feature_names.index(color_feat)
-        dep_fig = px.scatter(
-            x=X_trans[:, j_x],
-            y=shap_values[:, j_x],
-            color=X_trans[:, j_c],
-            color_continuous_scale="Viridis",
-            opacity=0.55,
-            labels={"x": f"{dep_feat} (standardized)", "y": f"SHAP({dep_feat}) [min]", "color": color_feat},
-            title=f"SHAP Dependence: {dep_feat} colored by {color_feat}",
+    # ------------------------------------------------------------------
+    # Tab 5: Incident Taxonomy & Scientific Refutation
+    # ------------------------------------------------------------------
+    with tab_errors:
+        st.subheader("Scientific Refutation of Confounded Restaurant Bias & Acute Incident Audit")
+        p14 = eda_stats["phase_1_4_geometry_temporal_staleness"]
+        r1, r2, r3 = st.columns(3)
+        r1.metric(
+            "Naive Restaurant ANOVA (Confounded)",
+            f"F = {p14['restaurant_residual_anova_f']:.2f}",
+            delta=f"p = {p14['restaurant_residual_anova_p']:.2e}",
+            delta_color="off",
         )
-        st.plotly_chart(dep_fig, use_container_width=True)
+        r2.metric(
+            "Controlled Physics Restaurant ANOVA",
+            f"F = {p14['controlled_restaurant_residual_anova_f']:.2f}",
+            delta=f"p = {p14['controlled_restaurant_residual_anova_p']:.3f} (Null!)",
+            delta_color="off",
+        )
+        r3.metric(
+            "Mar–Jun vs Aug Restaurant Persistence",
+            f"r = {p14['controlled_restaurant_mar_jun_vs_aug_r']:+.3f}",
+            delta=f"p = {p14['controlled_restaurant_mar_jun_vs_aug_p']:.3f} (Zero Carryover)",
+            delta_color="off",
+        )
+        st.info(
+            "**Why this matters for DoorDash Roadmap:** Naive residual diagnostics blamed static restaurant bias "
+            "(p = 3.5e-75) because each restaurant is fixed to a `city_zone` whose car/bike speeds differ 2×. "
+            "Once spatial-modal speed physics is modeled, static restaurant bias disappears (p = 0.81). "
+            "The remaining 0.6% extreme tail (+50 to +100m spikes) are **acute real-time shocks** — proving Q3 "
+            "engineering budget belongs on **live kitchen queue telemetry**, not static restaurant overrides."
+        )
 
-    # ------------------------------------------------------------------
-    # Tab 3: Error explorer
-    # ------------------------------------------------------------------
-    with tab3:
-        st.subheader("Predicted vs Actual Scatter & Residual Taxonomy")
+        y_col = "champion_predicted_minutes" if "champion_predicted_minutes" in val_df.columns else "predicted_minutes"
         err_fig = px.scatter(
             val_df,
             x="actual_minutes",
-            y="predicted_minutes",
+            y=y_col,
             color="courier_vehicle",
-            hover_data={
-                "order_id": True,
-                "distance_km": ":.2f",
-                "restaurant_avg_prep_minutes": ":.1f",
-                "weather": True,
-                "city_zone": True,
-                "abs_error": ":.2f",
-                "top_shap_feature": True,
-                "top_shap_value": ":.2f",
-            },
+            hover_data=["order_id", "distance_km", "restaurant_avg_prep_minutes", "weather", "city_zone", "abs_error"],
             opacity=0.6,
-            title="Validation Orders: Predicted vs Actual Delivery Time (colored by Vehicle)",
+            title="July Validation: Champion Predicted vs. Actual Delivery Time",
         )
         lims = [float(val_df["actual_minutes"].min()), float(val_df["actual_minutes"].max())]
         err_fig.add_trace(
-            go.Scatter(
-                x=lims,
-                y=lims,
-                mode="lines",
-                name="Perfect Prediction (y=x)",
-                line=dict(color="black", dash="dash"),
-            )
+            go.Scatter(x=lims, y=lims, mode="lines", name="Perfect Prediction (y=x)", line=dict(color="black", dash="dash"))
         )
-        err_fig.update_layout(height=540)
         st.plotly_chart(err_fig, use_container_width=True)
 
-        st.markdown("### Top-10 Largest Residuals & Error Taxonomy")
+        st.markdown("### Top-10 Largest Residuals & Incident Taxonomy")
         top10_df = pd.DataFrame(model_results["shap_explainability"]["top10_errors"])[
             [
                 "rank",
@@ -315,7 +442,7 @@ def main() -> None:
                 "taxonomy_reason",
             ]
         ]
-        st.dataframe(top10_df, use_container_width=True)
+        st.dataframe(top10_df, use_container_width=True, hide_index=True)
 
 
 if __name__ == "__main__":

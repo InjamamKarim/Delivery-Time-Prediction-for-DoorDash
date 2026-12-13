@@ -1,50 +1,85 @@
 {
+  "champion_model": "Tier 1A: Physics-Huber Robust Linear (29 domain-physics terms)",
   "split_counts": {
     "march_june_raw": 5288,
-    "march_june_cleaned": 5257,
-    "march_june_impossible_dropped": 31,
+    "march_june_cleaned": 5288,
+    "march_june_below_mean_prep_bound": 31,
     "july_val": 1351,
-    "july_impossible_present": 8,
+    "july_below_mean_prep_bound": 8,
     "august_holdout": 1361,
-    "august_impossible_present": 7,
-    "full_cleaned_for_test_refit": 7954,
+    "august_below_mean_prep_bound": 7,
+    "full_cleaned_for_test_refit": 8000,
     "deliveries_test": 2000
+  },
+  "fast_tail_sensitivity_audit": {
+    "keep_fast_tail_jul_mae": 2.9751721733217584,
+    "drop_fast_tail_jul_mae": 2.972864812908735,
+    "keep_fast_tail_aug_mae": 2.7649691482780456,
+    "drop_fast_tail_aug_mae": 2.7644101381642625,
+    "keep_fast_tail_aug_bias": -0.16233323997314975,
+    "drop_fast_tail_aug_bias": -0.13279974288893467
   },
   "vehicle_speed_priors_kmh": {
     "bike": 9.237741110852895,
     "scooter": 12.084832134292565,
     "car": 14.660633484162897
   },
-  "best_histgbr_cv_mae": 3.544230529869009,
+  "zone_vehicle_speed_priors_kmh": {
+    "downtown__bike": 8.045,
+    "downtown__car": 8.732,
+    "downtown__scooter": 9.569,
+    "midtown__bike": 9.51,
+    "midtown__car": 12.911,
+    "midtown__scooter": 11.235,
+    "suburbs_north__bike": 10.092,
+    "suburbs_north__car": 17.543,
+    "suburbs_north__scooter": 14.227,
+    "suburbs_south__bike": 10.327,
+    "suburbs_south__car": 17.757,
+    "suburbs_south__scooter": 15.044,
+    "uptown__bike": 9.823,
+    "uptown__car": 14.756,
+    "uptown__scooter": 12.757
+  },
+  "best_histgbr_cv_mae": 3.5054790877137365,
   "best_histgbr_params": {
     "min_samples_leaf": 20,
-    "max_iter": 500,
-    "max_depth": 5,
-    "learning_rate": 0.1,
-    "l2_regularization": 0.1,
+    "max_iter": 200,
+    "max_depth": 7,
+    "learning_rate": 0.05,
+    "l2_regularization": 0.0,
     "loss": "absolute_error"
+  },
+  "bayes_noise_floor": {
+    "train_incident_rate_gt_25m_resid": 0.00888804841149773,
+    "july_incident_rate_gt_25m_resid": 0.0044411547002220575,
+    "august_incident_rate_gt_25m_resid": 0.0029390154298310064,
+    "normal_regime_residual_sd_min": 3.403618146511742,
+    "theoretical_gaussian_mae_floor_min": 2.7156943699701843,
+    "champion_july_non_incident_mae_min": 2.620907292991922,
+    "champion_august_non_incident_mae_min": 2.6055887892986442
   },
   "july_validation_metrics": {
     "baseline_mean": {
       "mae": {
-        "estimate": 7.581449259364025,
-        "ci_low": 7.188552920944152,
-        "ci_high": 7.998503746793075,
-        "std": 0.21120279020114044
+        "estimate": 7.570862788924213,
+        "ci_low": 7.178166366371746,
+        "ci_high": 7.990345499663499,
+        "std": 0.21140582048645787
       },
       "rmse": {
-        "estimate": 10.624694657013347,
-        "ci_low": 9.350952026645606,
-        "ci_high": 11.97860932897987,
-        "std": 0.7095774506876025
+        "estimate": 10.62330675962023,
+        "ci_low": 9.344616859694572,
+        "ci_high": 11.98092671444975,
+        "std": 0.7113084621281306
       },
       "pinball_0_8": {
-        "estimate": 3.7334591627644755,
-        "ci_low": 3.419181415720493,
-        "ci_high": 4.0532409974814865,
-        "std": 0.16502031342486861
+        "estimate": 3.760426803253263,
+        "ci_low": 3.446035629740283,
+        "ci_high": 4.080485201190131,
+        "std": 0.1656235935430163
       },
-      "mean_signed_error": 0.19088488972512532,
+      "mean_signed_error": 0.08334863736280959,
       "underprediction_rate": 0.45077720207253885
     },
     "baseline_median": {
@@ -91,138 +126,248 @@
       "mean_signed_error": 0.13390086100370768,
       "underprediction_rate": 0.49370836417468544
     },
-    "model_a_spline_ridge": {
+    "baseline_physics_zone_vehicle": {
       "mae": {
-        "estimate": 3.201379019671078,
-        "ci_low": 2.911092085128438,
-        "ci_high": 3.5582865925651057,
-        "std": 0.16616531986432181
+        "estimate": 4.248537275731698,
+        "ci_low": 3.9348950978293695,
+        "ci_high": 4.654146327041621,
+        "std": 0.1817586012536991
       },
       "rmse": {
-        "estimate": 6.693409101098783,
-        "ci_low": 4.502885944037944,
-        "ci_high": 8.766141384154484,
-        "std": 1.1151977997753657
+        "estimate": 7.701669269783075,
+        "ci_low": 5.700639186113958,
+        "ci_high": 9.74377002300925,
+        "std": 1.0629513631171217
       },
       "pinball_0_8": {
-        "estimate": 1.5059989134445273,
-        "ci_low": 1.278521540736925,
-        "ci_high": 1.7863893270122257,
-        "std": 0.1288804591452968
+        "estimate": 2.1672619138302154,
+        "ci_low": 1.9121433385130535,
+        "ci_high": 2.467434098349921,
+        "std": 0.14248204146095933
       },
-      "mean_signed_error": 0.3156353213033726,
-      "underprediction_rate": 0.42857142857142855
+      "mean_signed_error": -0.1433109198812229,
+      "underprediction_rate": 0.4774241302738712
+    },
+    "model_a_physics_huber": {
+      "mae": {
+        "estimate": 2.9751721733217584,
+        "ci_low": 2.694774478363584,
+        "ci_high": 3.322336824222195,
+        "std": 0.1656309979949143
+      },
+      "rmse": {
+        "estimate": 6.604833638113083,
+        "ci_low": 4.322362094136089,
+        "ci_high": 8.727256430876164,
+        "std": 1.1603483292189305
+      },
+      "pinball_0_8": {
+        "estimate": 1.5927126955685686,
+        "ci_low": 1.3680848645405213,
+        "ci_high": 1.8632465189357896,
+        "std": 0.1301147052294497
+      },
+      "mean_signed_error": -0.3504220296922982,
+      "underprediction_rate": 0.5033308660251665
+    },
+    "model_a_physics_l1_qr": {
+      "mae": {
+        "estimate": 2.9785086888944865,
+        "ci_low": 2.7001113998180424,
+        "ci_high": 3.3228491634200266,
+        "std": 0.165568157888142
+      },
+      "rmse": {
+        "estimate": 6.602227037515938,
+        "ci_low": 4.323293119862674,
+        "ci_high": 8.725049806269979,
+        "std": 1.1594123780091845
+      },
+      "pinball_0_8": {
+        "estimate": 1.5989221639175417,
+        "ci_low": 1.3736518278776704,
+        "ci_high": 1.8696236423322619,
+        "std": 0.13006955521811026
+      },
+      "mean_signed_error": -0.36555939823432765,
+      "underprediction_rate": 0.5092524056254626
+    },
+    "model_a_spline_ridge": {
+      "mae": {
+        "estimate": 3.0914619748329035,
+        "ci_low": 2.805928678357132,
+        "ci_high": 3.434654621904855,
+        "std": 0.16432343880784553
+      },
+      "rmse": {
+        "estimate": 6.63397992499668,
+        "ci_low": 4.396472889724398,
+        "ci_high": 8.723571342241593,
+        "std": 1.1323602566633542
+      },
+      "pinball_0_8": {
+        "estimate": 1.4848852360077878,
+        "ci_low": 1.2538683043820464,
+        "ci_high": 1.7615950119530526,
+        "std": 0.1284056217338326
+      },
+      "mean_signed_error": 0.2028191713622128,
+      "underprediction_rate": 0.4478164322723908
     },
     "model_a_spline_poisson": {
       "mae": {
-        "estimate": 3.488029605390586,
-        "ci_low": 3.1816861369304767,
-        "ci_high": 3.836551629124517,
-        "std": 0.16763050424222334
+        "estimate": 3.321608867859399,
+        "ci_low": 3.027303517729407,
+        "ci_high": 3.6654893137157663,
+        "std": 0.1652740057418184
       },
       "rmse": {
-        "estimate": 6.894534674912057,
-        "ci_low": 4.819248258301522,
-        "ci_high": 8.908095401283255,
-        "std": 1.073593352220344
+        "estimate": 6.786287335928137,
+        "ci_low": 4.631173177016093,
+        "ci_high": 8.84897049692701,
+        "std": 1.1077052808874335
       },
       "pinball_0_8": {
-        "estimate": 1.6482096201439542,
-        "ci_low": 1.4151684040717776,
-        "ci_high": 1.9253705546482731,
-        "std": 0.13006920922651713
+        "estimate": 1.5962418607165232,
+        "ci_low": 1.3655346832553301,
+        "ci_high": 1.8743661795850928,
+        "std": 0.12941934860661441
       },
-      "mean_signed_error": 0.3193506085044629,
-      "underprediction_rate": 0.4374537379718727
+      "mean_signed_error": 0.21520857737725435,
+      "underprediction_rate": 0.44559585492227977
     },
     "model_b_histgbr_l1": {
       "mae": {
-        "estimate": 3.191062617917735,
-        "ci_low": 2.906689154903284,
-        "ci_high": 3.538420615663217,
-        "std": 0.16578433000839454
+        "estimate": 3.131498526363297,
+        "ci_low": 2.841168442500775,
+        "ci_high": 3.4779007212963102,
+        "std": 0.16440554217517542
       },
       "rmse": {
-        "estimate": 6.71431580200161,
-        "ci_low": 4.521806668529748,
-        "ci_high": 8.80903561206359,
-        "std": 1.131972611198105
+        "estimate": 6.676165086401569,
+        "ci_low": 4.469206785629164,
+        "ci_high": 8.796390853265686,
+        "std": 1.1404663144296743
       },
       "pinball_0_8": {
-        "estimate": 1.6729120214780218,
-        "ci_low": 1.4502311575208107,
-        "ci_high": 1.946250982701015,
-        "std": 0.13101024909473855
+        "estimate": 1.6453074539358168,
+        "ci_low": 1.4125063019443107,
+        "ci_high": 1.9203694617596558,
+        "std": 0.1300042447375376
       },
-      "mean_signed_error": -0.2579357083971805,
-      "underprediction_rate": 0.4840858623242043
+      "mean_signed_error": -0.2651939691805598,
+      "underprediction_rate": 0.48038490007401924
     },
     "model_b_histgbr_l2": {
       "mae": {
-        "estimate": 3.898307629905062,
-        "ci_low": 3.577291760462213,
-        "ci_high": 4.2832499133206925,
-        "std": 0.17439188785169085
+        "estimate": 3.445801182496241,
+        "ci_low": 3.144961862619494,
+        "ci_high": 3.7985309648359373,
+        "std": 0.16895122909509502
       },
       "rmse": {
-        "estimate": 7.287170776538113,
-        "ci_low": 5.344732628486435,
-        "ci_high": 9.198334326691523,
-        "std": 1.0066555872547256
+        "estimate": 6.876499757407961,
+        "ci_low": 4.736339689520202,
+        "ci_high": 8.929800620079536,
+        "std": 1.0844018802559148
       },
       "pinball_0_8": {
-        "estimate": 1.7858335840073223,
-        "ci_low": 1.5537851608301447,
-        "ci_high": 2.065117950883035,
-        "std": 0.13086462378116603
+        "estimate": 1.6216967407438152,
+        "ci_low": 1.3905223730025222,
+        "ci_high": 1.8967018194823322,
+        "std": 0.12937822778844624
       },
-      "mean_signed_error": 0.544400769817362,
-      "underprediction_rate": 0.4226498889711325
+      "mean_signed_error": 0.3373461683476839,
+      "underprediction_rate": 0.43449296817172467
+    },
+    "model_c_hybrid_huber_gbdt": {
+      "mae": {
+        "estimate": 2.9663235857789245,
+        "ci_low": 2.686496291263274,
+        "ci_high": 3.3214626343485154,
+        "std": 0.16535463601826847
+      },
+      "rmse": {
+        "estimate": 6.589609978254734,
+        "ci_low": 4.31107989815595,
+        "ci_high": 8.714884624396603,
+        "std": 1.1612069475262683
+      },
+      "pinball_0_8": {
+        "estimate": 1.588226401581248,
+        "ci_low": 1.3640908998162797,
+        "ci_high": 1.8585144657486286,
+        "std": 0.13004451610114104
+      },
+      "mean_signed_error": -0.3502153623059517,
+      "underprediction_rate": 0.5077720207253886
+    },
+    "optimal_promise_tau_star": {
+      "mae": {
+        "estimate": 3.5323655543215526,
+        "ci_low": 3.2382397257931443,
+        "ci_high": 3.88352985940413,
+        "std": 0.1658673063688336
+      },
+      "rmse": {
+        "estimate": 6.86858587938534,
+        "ci_low": 4.810165091442024,
+        "ci_high": 8.833852345557036,
+        "std": 1.0558101371603061
+      },
+      "pinball_0_8": {
+        "estimate": 1.1906794355347343,
+        "ci_low": 0.9747100269955307,
+        "ci_high": 1.459704356229955,
+        "std": 0.1250813804677128
+      },
+      "mean_signed_error": 1.9183444720868066,
+      "underprediction_rate": 0.25684678016284235
     },
     "conservative_tau_0_8": {
       "mae": {
-        "estimate": 3.8153526664851727,
-        "ci_low": 3.5119510250575536,
-        "ci_high": 4.1639177578145645,
-        "std": 0.16909969239464742
+        "estimate": 3.842535349886344,
+        "ci_low": 3.5468017203400977,
+        "ci_high": 4.20476453488763,
+        "std": 0.16619238414724327
       },
       "rmse": {
-        "estimate": 7.085429802855125,
-        "ci_low": 5.076376643788121,
-        "ci_high": 9.064990506719374,
-        "std": 1.0435414704262385
+        "estimate": 7.052024102028917,
+        "ci_low": 5.078976803888284,
+        "ci_high": 8.960132546274309,
+        "std": 1.0153352568946892
       },
       "pinball_0_8": {
-        "estimate": 1.3295416226928973,
-        "ci_low": 1.1066096428852097,
-        "ci_high": 1.602967251569621,
-        "std": 0.12832946964906433
+        "estimate": 1.1786532691944889,
+        "ci_low": 0.9650666960996305,
+        "ci_high": 1.453094230367152,
+        "std": 0.12411744960236251
       },
-      "mean_signed_error": 1.927115701832296,
-      "underprediction_rate": 0.2753515914137676
+      "mean_signed_error": 2.4753813524956105,
+      "underprediction_rate": 0.19689119170984457
     }
   },
   "august_holdout_metrics": {
     "baseline_mean": {
       "mae": {
-        "estimate": 7.523762934889516,
-        "ci_low": 7.205131309473377,
-        "ci_high": 7.863447564473359,
-        "std": 0.1693150540049305
+        "estimate": 7.508355463022761,
+        "ci_low": 7.191074783158687,
+        "ci_high": 7.850058080013695,
+        "std": 0.16960212056142782
       },
       "rmse": {
-        "estimate": 9.711409735796925,
-        "ci_low": 9.139570693339769,
-        "ci_high": 10.36234771313172,
-        "std": 0.3135720761772371
+        "estimate": 9.70793621198789,
+        "ci_low": 9.138249593595182,
+        "ci_high": 10.358951291992708,
+        "std": 0.31490961984668703
       },
       "pinball_0_8": {
-        "estimate": 3.6516615123015006,
-        "ci_low": 3.3902867189291848,
-        "ci_high": 3.9178473934267966,
-        "std": 0.1319940131424758
+        "estimate": 3.6762186520768187,
+        "ci_low": 3.4131770142648956,
+        "ci_high": 3.9439654101560553,
+        "std": 0.13279500184648393
       },
-      "mean_signed_error": 0.36739985047752177,
+      "mean_signed_error": 0.2598635981152062,
       "underprediction_rate": 0.42836149889786923
     },
     "baseline_median": {
@@ -269,155 +414,1175 @@
       "mean_signed_error": 0.25152043495296666,
       "underprediction_rate": 0.5040411462160176
     },
-    "model_a_spline_ridge": {
+    "baseline_physics_zone_vehicle": {
       "mae": {
-        "estimate": 2.9797609129409137,
-        "ci_low": 2.804267668862611,
-        "ci_high": 3.186271619693183,
-        "std": 0.10017369376691386
+        "estimate": 4.059001256718268,
+        "ci_low": 3.842327402135894,
+        "ci_high": 4.297504805638122,
+        "std": 0.11448077182651467
       },
       "rmse": {
-        "estimate": 4.691229348938002,
-        "ci_low": 3.7370591357838556,
-        "ci_high": 5.763104795782606,
-        "std": 0.5201366303775357
+        "estimate": 5.846581152047273,
+        "ci_low": 5.053410458103542,
+        "ci_high": 6.813367496544876,
+        "std": 0.44827226023839967
       },
       "pinball_0_8": {
-        "estimate": 1.3501942757889631,
-        "ci_low": 1.2153791385317116,
-        "ci_high": 1.5195692689814597,
-        "std": 0.07617635933177606
+        "estimate": 2.029576930839433,
+        "ci_low": 1.8777855738786478,
+        "ci_high": 2.2147339719309156,
+        "std": 0.08566733852501683
       },
-      "mean_signed_error": 0.4656206022716459,
-      "underprediction_rate": 0.4151359294636297
+      "mean_signed_error": -0.0002543416009970155,
+      "underprediction_rate": 0.4842027920646583
+    },
+    "model_a_physics_huber": {
+      "mae": {
+        "estimate": 2.7649691482780456,
+        "ci_low": 2.5871070250151886,
+        "ci_high": 2.969123525136514,
+        "std": 0.09799979358765594
+      },
+      "rmse": {
+        "estimate": 4.503607936214479,
+        "ci_low": 3.476452234537395,
+        "ci_high": 5.616965784947246,
+        "std": 0.5541405496467053
+      },
+      "pinball_0_8": {
+        "estimate": 1.431184546130968,
+        "ci_low": 1.3013991411037693,
+        "ci_high": 1.6016118087145768,
+        "std": 0.07654461551997714
+      },
+      "mean_signed_error": -0.16233323997314975,
+      "underprediction_rate": 0.5091844232182219
+    },
+    "model_a_physics_l1_qr": {
+      "mae": {
+        "estimate": 2.770439659031485,
+        "ci_low": 2.593525856850262,
+        "ci_high": 2.978662588106513,
+        "std": 0.09804303732743772
+      },
+      "rmse": {
+        "estimate": 4.50870994829705,
+        "ci_low": 3.483900656017219,
+        "ci_high": 5.62098432219177,
+        "std": 0.5535653050221447
+      },
+      "pinball_0_8": {
+        "estimate": 1.4382717400052552,
+        "ci_low": 1.309308657551808,
+        "ci_high": 1.608573003901818,
+        "std": 0.07669502234026034
+      },
+      "mean_signed_error": -0.17683970163170862,
+      "underprediction_rate": 0.5106539309331374
+    },
+    "model_a_spline_ridge": {
+      "mae": {
+        "estimate": 2.8609333050916126,
+        "ci_low": 2.6819370275158465,
+        "ci_high": 3.068450673329382,
+        "std": 0.1003063528371257
+      },
+      "rmse": {
+        "estimate": 4.601933984303204,
+        "ci_low": 3.606830297348243,
+        "ci_high": 5.695865079186115,
+        "std": 0.5416315961007945
+      },
+      "pinball_0_8": {
+        "estimate": 1.3127205158848108,
+        "ci_low": 1.1809596724996894,
+        "ci_high": 1.485053571790425,
+        "std": 0.07620892123256265
+      },
+      "mean_signed_error": 0.3924871222033183,
+      "underprediction_rate": 0.43791329904481996
     },
     "model_a_spline_poisson": {
       "mae": {
-        "estimate": 3.244547656761639,
-        "ci_low": 3.0593776324633857,
-        "ci_high": 3.456412304949805,
-        "std": 0.10379743369740002
+        "estimate": 3.030726578871007,
+        "ci_low": 2.85273532814858,
+        "ci_high": 3.238840951226285,
+        "std": 0.10127349999531857
       },
       "rmse": {
-        "estimate": 4.977831585173584,
-        "ci_low": 4.038673178543394,
-        "ci_high": 6.037739016564233,
-        "std": 0.5068797085587364
+        "estimate": 4.7721629641929235,
+        "ci_low": 3.807110261238466,
+        "ci_high": 5.856728094164105,
+        "std": 0.5218701960226547
       },
       "pinball_0_8": {
-        "estimate": 1.4726267417698737,
-        "ci_low": 1.3389983438548139,
-        "ci_high": 1.6527900356649727,
-        "std": 0.07930640292249477
+        "estimate": 1.397605840162833,
+        "ci_low": 1.2662055531427725,
+        "ci_high": 1.5805114352241298,
+        "std": 0.07769935791027122
       },
-      "mean_signed_error": 0.49882362203648595,
-      "underprediction_rate": 0.42174871418074944
+      "mean_signed_error": 0.3925248309089014,
+      "underprediction_rate": 0.4327700220426157
     },
     "model_b_histgbr_l1": {
       "mae": {
-        "estimate": 2.928192004706264,
-        "ci_low": 2.754083220531327,
-        "ci_high": 3.127255746789597,
-        "std": 0.09827366242376015
+        "estimate": 2.898114343113083,
+        "ci_low": 2.7227066479088977,
+        "ci_high": 3.100285680205226,
+        "std": 0.09693452163109019
       },
       "rmse": {
-        "estimate": 4.630955660349277,
-        "ci_low": 3.6748338402441014,
-        "ci_high": 5.694282308751762,
-        "std": 0.5306333878315763
+        "estimate": 4.5783879158918195,
+        "ci_low": 3.5988133030572818,
+        "ci_high": 5.646460143349562,
+        "std": 0.5258944054949832
       },
       "pinball_0_8": {
-        "estimate": 1.4956431858188997,
-        "ci_low": 1.363196470304861,
-        "ci_high": 1.6650903150010337,
-        "std": 0.07673773209070524
+        "estimate": 1.485483328182888,
+        "ci_low": 1.3518572802617637,
+        "ci_high": 1.6478979975907013,
+        "std": 0.07547348238831433
       },
-      "mean_signed_error": -0.10515727821922502,
-      "underprediction_rate": 0.49008082292432037
+      "mean_signed_error": -0.1214205220878224,
+      "underprediction_rate": 0.5047759000734754
+    },
+    "model_c_hybrid_huber_gbdt": {
+      "mae": {
+        "estimate": 2.760746870825831,
+        "ci_low": 2.587006410880067,
+        "ci_high": 2.967312932210461,
+        "std": 0.09751722267856804
+      },
+      "rmse": {
+        "estimate": 4.498823050061088,
+        "ci_low": 3.466966662216813,
+        "ci_high": 5.612489145863825,
+        "std": 0.55407286430982
+      },
+      "pinball_0_8": {
+        "estimate": 1.4325204217601937,
+        "ci_low": 1.3039998687641285,
+        "ci_high": 1.5981702388614862,
+        "std": 0.07639408522408322
+      },
+      "mean_signed_error": -0.17382328782426013,
+      "underprediction_rate": 0.5069801616458487
+    },
+    "optimal_promise_tau_star": {
+      "mae": {
+        "estimate": 3.3467627719969837,
+        "ci_low": 3.160682706579028,
+        "ci_high": 3.5412848572741287,
+        "std": 0.09955225151084236
+      },
+      "rmse": {
+        "estimate": 4.9604350360578024,
+        "ci_low": 4.10036279901152,
+        "ci_high": 5.897208847739131,
+        "std": 0.46357041205826727
+      },
+      "pinball_0_8": {
+        "estimate": 1.045586382096623,
+        "ci_low": 0.9285430942427518,
+        "ci_high": 1.1986338609802134,
+        "std": 0.0685528682185088
+      },
+      "mean_signed_error": 2.0926500130062298,
+      "underprediction_rate": 0.24540778839088906
     },
     "conservative_tau_0_8": {
       "mae": {
-        "estimate": 3.5139661810034393,
-        "ci_low": 3.32308433932124,
-        "ci_high": 3.7209472943488646,
-        "std": 0.10252315592145367
+        "estimate": 3.6655160846497608,
+        "ci_low": 3.4748969178327576,
+        "ci_high": 3.8686711210741533,
+        "std": 0.10093772193492308
       },
       "rmse": {
-        "estimate": 5.103868773206352,
-        "ci_low": 4.2665219805115155,
-        "ci_high": 6.028543311393654,
-        "std": 0.4494453787526338
+        "estimate": 5.221391094862952,
+        "ci_low": 4.426942366203138,
+        "ci_high": 6.101703488766604,
+        "std": 0.43313650987493973
       },
       "pinball_0_8": {
-        "estimate": 1.123558909311242,
-        "ci_low": 1.0018903606354481,
-        "ci_high": 1.2768000175766885,
-        "std": 0.0698704078948698
+        "estimate": 1.0363358633596884,
+        "ci_low": 0.925278906414671,
+        "ci_high": 1.187743274980561,
+        "std": 0.0670718493836974
       },
-      "mean_signed_error": 2.1114139373015925,
-      "underprediction_rate": 0.25789860396767084
+      "mean_signed_error": 2.6547405965506403,
+      "underprediction_rate": 0.19103600293901543
     }
   },
   "paired_bootstrap_tests": {
-    "july_model_a_minus_model_b": {
-      "mae_a": 3.201379019671078,
-      "mae_b": 3.191062617917735,
-      "delta_mae_a_minus_b": 0.010316401753342672,
-      "ci95_low": -0.07295136374512173,
-      "ci95_high": 0.10064834659741613,
+    "july_physics_minus_huber": {
+      "mae_a": 4.974780812449662,
+      "mae_b": 2.9751721733217584,
+      "delta_mae_a_minus_b": 1.9996086391279038,
+      "ci95_low": 1.8056464121914457,
+      "ci95_high": 2.201701301484779,
+      "excludes_zero": true,
+      "p_value_two_sided": 0.0
+    },
+    "august_physics_minus_huber": {
+      "mae_a": 4.7951351416648516,
+      "mae_b": 2.7649691482780456,
+      "delta_mae_a_minus_b": 2.0301659933868055,
+      "ci95_low": 1.8348591238284981,
+      "ci95_high": 2.2282209915690396,
+      "excludes_zero": true,
+      "p_value_two_sided": 0.0
+    },
+    "july_histgbr_minus_huber": {
+      "mae_a": 3.131498526363297,
+      "mae_b": 2.9751721733217584,
+      "delta_mae_a_minus_b": 0.1563263530415393,
+      "ci95_low": 0.09149845467706086,
+      "ci95_high": 0.21977832087451427,
+      "excludes_zero": true,
+      "p_value_two_sided": 0.0
+    },
+    "august_histgbr_minus_huber": {
+      "mae_a": 2.898114343113083,
+      "mae_b": 2.7649691482780456,
+      "delta_mae_a_minus_b": 0.13314519483503726,
+      "ci95_low": 0.07099586684779076,
+      "ci95_high": 0.20310187655797265,
+      "excludes_zero": true,
+      "p_value_two_sided": 0.0
+    },
+    "july_huber_minus_hybrid": {
+      "mae_a": 2.9751721733217584,
+      "mae_b": 2.9663235857789245,
+      "delta_mae_a_minus_b": 0.00884858754283351,
+      "ci95_low": -0.01081998367456765,
+      "ci95_high": 0.02897481913245018,
       "excludes_zero": false,
-      "p_value_two_sided": 0.784
+      "p_value_two_sided": 0.378
+    },
+    "august_huber_minus_hybrid": {
+      "mae_a": 2.7649691482780456,
+      "mae_b": 2.760746870825831,
+      "delta_mae_a_minus_b": 0.004222277452214748,
+      "ci95_low": -0.01535324260811205,
+      "ci95_high": 0.024608959020881255,
+      "excludes_zero": false,
+      "p_value_two_sided": 0.718
+    },
+    "july_model_a_minus_model_b": {
+      "mae_a": 3.0914619748329035,
+      "mae_b": 3.131498526363297,
+      "delta_mae_a_minus_b": -0.040036551530394725,
+      "ci95_low": -0.10938718811698038,
+      "ci95_high": 0.034543214171659536,
+      "excludes_zero": false,
+      "p_value_two_sided": 0.27
     },
     "july_physics_minus_model_b": {
       "mae_a": 4.974780812449662,
-      "mae_b": 3.191062617917735,
-      "delta_mae_a_minus_b": 1.7837181945319276,
-      "ci95_low": 1.5910650882836566,
-      "ci95_high": 1.987304640865614,
+      "mae_b": 3.131498526363297,
+      "delta_mae_a_minus_b": 1.843282286086365,
+      "ci95_low": 1.6552178524733308,
+      "ci95_high": 2.0503899657622733,
       "excludes_zero": true,
       "p_value_two_sided": 0.0
     },
     "august_model_a_minus_model_b": {
-      "mae_a": 2.9797609129409137,
-      "mae_b": 2.928192004706264,
-      "delta_mae_a_minus_b": 0.05156890823464936,
-      "ci95_low": -0.030646387544892077,
-      "ci95_high": 0.13326209730956542,
+      "mae_a": 2.8609333050916126,
+      "mae_b": 2.898114343113083,
+      "delta_mae_a_minus_b": -0.03718103802147054,
+      "ci95_low": -0.11022955614386372,
+      "ci95_high": 0.03382106459999817,
       "excludes_zero": false,
-      "p_value_two_sided": 0.208
+      "p_value_two_sided": 0.338
     },
     "august_physics_minus_model_b": {
       "mae_a": 4.7951351416648516,
-      "mae_b": 2.928192004706264,
-      "delta_mae_a_minus_b": 1.8669431369585872,
-      "ci95_low": 1.6646905738523652,
-      "ci95_high": 2.0715662025003967,
+      "mae_b": 2.898114343113083,
+      "delta_mae_a_minus_b": 1.8970207985517682,
+      "ci95_low": 1.6984099190013002,
+      "ci95_high": 2.1018417590692886,
       "excludes_zero": true,
       "p_value_two_sided": 0.0
     }
   },
   "uncertainty_quantification": {
     "july_raw_80pct_pi": {
-      "coverage": 0.6765358993338267,
-      "mean_width": 7.27584666915091,
-      "median_width": 7.210333357398545
+      "coverage": 0.8238341968911918,
+      "mean_width": 8.835516085219943,
+      "median_width": 8.745495160202804
     },
     "july_half2_cqr_80pct_pi": {
-      "coverage": 0.8076923076923077,
-      "mean_width": 9.559198569495857,
-      "median_width": 9.427960009228705
+      "coverage": 0.7840236686390533,
+      "mean_width": 8.208222548189534,
+      "median_width": 8.126015669998436
     },
-    "july_half1_cqr_adjustment_min": 1.1769220076237552,
-    "july_full_cqr_adjustment_min": 1.1908275646043478,
+    "july_half1_cqr_adjustment_min": -0.3233513900351781,
+    "july_full_cqr_adjustment_min": -0.21408510787627577,
+    "july_mondrian_adjustments_min": {
+      "adverse_or_missing": -0.11219355427118671,
+      "clear_or_cloudy": -0.28847147074024093
+    },
     "august_raw_80pct_pi": {
-      "coverage": 0.6818515797207936,
-      "mean_width": 7.285072650460489,
-      "median_width": 7.212420889730595
+      "coverage": 0.8273328434974284,
+      "mean_width": 8.814049385253096,
+      "median_width": 8.696154196866793
     },
     "august_cqr_80pct_pi": {
-      "coverage": 0.8163115356355621,
-      "mean_width": 9.666727779669186,
-      "median_width": 9.59407601893929
+      "coverage": 0.7979426891991183,
+      "mean_width": 8.385879169500544,
+      "median_width": 8.267983981114241
+    },
+    "august_mondrian_cqr_80pct_pi": {
+      "coverage": 0.7964731814842028,
+      "mean_width": 8.305493467942828,
+      "median_width": 8.175033720434833
+    },
+    "histgbr_comparison": {
+      "july_raw_80pct_pi": {
+        "coverage": 0.7165062916358254,
+        "mean_width": 7.83707107800094,
+        "median_width": 7.723413028101927
+      },
+      "july_cqr_adjustment_min": 0.8521665460700909,
+      "august_raw_80pct_pi": {
+        "coverage": 0.7354886113152094,
+        "mean_width": 7.853581809798759,
+        "median_width": 7.716093293209582
+      },
+      "august_cqr_80pct_pi": {
+        "coverage": 0.8119030124908155,
+        "mean_width": 9.55791490193894,
+        "median_width": 9.420426385349764
+      }
+    },
+    "august_subgroup_calibration": {
+      "weather": [
+        {
+          "slice_value": "clear",
+          "n": 778,
+          "mae_min": 2.661334501267357,
+          "bias_pred_minus_actual": -0.017013132733154076,
+          "severe_late_gt_10m": 0.002570694087403599,
+          "marginal_cqr_coverage": 0.7994858611825193,
+          "marginal_cqr_width": 8.274821138464407,
+          "mondrian_cqr_coverage": 0.7917737789203085,
+          "mondrian_cqr_width": 8.126048412736477
+        },
+        {
+          "slice_value": "cloudy",
+          "n": 319,
+          "mae_min": 2.4932079562093756,
+          "bias_pred_minus_actual": -0.28386530498012463,
+          "severe_late_gt_10m": 0.003134796238244514,
+          "marginal_cqr_coverage": 0.8087774294670846,
+          "marginal_cqr_width": 8.25928284078644,
+          "mondrian_cqr_coverage": 0.8087774294670846,
+          "mondrian_cqr_width": 8.11051011505851
+        },
+        {
+          "slice_value": "heavy_rain",
+          "n": 63,
+          "mae_min": 3.961828746359363,
+          "bias_pred_minus_actual": -1.1617483020566064,
+          "severe_late_gt_10m": 0.015873015873015872,
+          "marginal_cqr_coverage": 0.7619047619047619,
+          "marginal_cqr_width": 9.293529536356006,
+          "mondrian_cqr_coverage": 0.7777777777777778,
+          "mondrian_cqr_width": 9.497312643566186
+        },
+        {
+          "slice_value": "missing",
+          "n": 35,
+          "mae_min": 3.5804592849584753,
+          "bias_pred_minus_actual": -0.039606507912212915,
+          "severe_late_gt_10m": 0.0,
+          "marginal_cqr_coverage": 0.6285714285714286,
+          "marginal_cqr_width": 8.29956322288104,
+          "mondrian_cqr_coverage": 0.6857142857142857,
+          "mondrian_cqr_width": 8.503346330091217
+        },
+        {
+          "slice_value": "rain",
+          "n": 166,
+          "mae_min": 3.146747860213487,
+          "bias_pred_minus_actual": -0.25644529663800897,
+          "severe_late_gt_10m": 0.006024096385542169,
+          "marginal_cqr_coverage": 0.8192771084337349,
+          "marginal_cqr_width": 8.823387976884295,
+          "mondrian_cqr_coverage": 0.8253012048192772,
+          "mondrian_cqr_width": 9.027171084094471
+        }
+      ],
+      "city_zone": [
+        {
+          "slice_value": "downtown",
+          "n": 422,
+          "mae_min": 2.7005171703834807,
+          "bias_pred_minus_actual": -0.0924167592592627,
+          "severe_late_gt_10m": 0.002369668246445498,
+          "marginal_cqr_coverage": 0.8033175355450237,
+          "marginal_cqr_width": 8.286975563865468,
+          "mondrian_cqr_coverage": 0.8033175355450237,
+          "mondrian_cqr_width": 8.21339247075467
+        },
+        {
+          "slice_value": "midtown",
+          "n": 360,
+          "mae_min": 2.78445270713318,
+          "bias_pred_minus_actual": -0.07938371782725119,
+          "severe_late_gt_10m": 0.002777777777777778,
+          "marginal_cqr_coverage": 0.7888888888888889,
+          "marginal_cqr_width": 8.48416416780766,
+          "mondrian_cqr_coverage": 0.7944444444444444,
+          "mondrian_cqr_width": 8.40590260866735
+        },
+        {
+          "slice_value": "suburbs_north",
+          "n": 131,
+          "mae_min": 2.8384589944513836,
+          "bias_pred_minus_actual": -0.39087122310435407,
+          "severe_late_gt_10m": 0.0,
+          "marginal_cqr_coverage": 0.7175572519083969,
+          "marginal_cqr_width": 8.182384708620518,
+          "mondrian_cqr_coverage": 0.7175572519083969,
+          "mondrian_cqr_width": 8.09820236449957
+        },
+        {
+          "slice_value": "suburbs_south",
+          "n": 187,
+          "mae_min": 2.560643942283828,
+          "bias_pred_minus_actual": 0.09900242751096291,
+          "severe_late_gt_10m": 0.0,
+          "marginal_cqr_coverage": 0.8128342245989305,
+          "marginal_cqr_width": 8.569548289332788,
+          "mondrian_cqr_coverage": 0.8074866310160428,
+          "mondrian_cqr_width": 8.475449997589912
+        },
+        {
+          "slice_value": "uptown",
+          "n": 261,
+          "mae_min": 2.9518131986836753,
+          "bias_pred_minus_actual": -0.4623251053491079,
+          "severe_late_gt_10m": 0.011494252873563218,
+          "marginal_cqr_coverage": 0.8314176245210728,
+          "marginal_cqr_width": 8.380769480435772,
+          "mondrian_cqr_coverage": 0.8199233716475096,
+          "mondrian_cqr_width": 8.298185397673235
+        }
+      ],
+      "courier_vehicle": [
+        {
+          "slice_value": "bike",
+          "n": 432,
+          "mae_min": 2.769870728367044,
+          "bias_pred_minus_actual": -0.13255881723463464,
+          "severe_late_gt_10m": 0.0023148148148148147,
+          "marginal_cqr_coverage": 0.7962962962962963,
+          "marginal_cqr_width": 8.424479518396842,
+          "mondrian_cqr_coverage": 0.7962962962962963,
+          "mondrian_cqr_width": 8.336914402554001
+        },
+        {
+          "slice_value": "car",
+          "n": 395,
+          "mae_min": 2.9025944208142853,
+          "bias_pred_minus_actual": -0.16296109687664392,
+          "severe_late_gt_10m": 0.005063291139240506,
+          "marginal_cqr_coverage": 0.789873417721519,
+          "marginal_cqr_width": 8.197482714325995,
+          "mondrian_cqr_coverage": 0.789873417721519,
+          "mondrian_cqr_width": 8.119221155185686
+        },
+        {
+          "slice_value": "scooter",
+          "n": 534,
+          "mae_min": 2.659202359419878,
+          "bias_pred_minus_actual": -0.18595598743786562,
+          "severe_late_gt_10m": 0.003745318352059925,
+          "marginal_cqr_coverage": 0.8052434456928839,
+          "marginal_cqr_width": 8.494008849408308,
+          "mondrian_cqr_coverage": 0.8014981273408239,
+          "mondrian_cqr_width": 8.417859984397966
+        }
+      ],
+      "time_regime": [
+        {
+          "slice_value": "off_peak",
+          "n": 502,
+          "mae_min": 2.7279877575416127,
+          "bias_pred_minus_actual": -0.15637053673880427,
+          "severe_late_gt_10m": 0.00199203187250996,
+          "marginal_cqr_coverage": 0.798804780876494,
+          "marginal_cqr_width": 8.423723337066805,
+          "mondrian_cqr_coverage": 0.8007968127490039,
+          "mondrian_cqr_width": 8.359226906065116
+        },
+        {
+          "slice_value": "rush_peak",
+          "n": 859,
+          "mae_min": 2.786581090245088,
+          "bias_pred_minus_actual": -0.1658178465198801,
+          "severe_late_gt_10m": 0.004656577415599534,
+          "marginal_cqr_coverage": 0.7974388824214202,
+          "marginal_cqr_width": 8.363763020352392,
+          "mondrian_cqr_coverage": 0.7939464493597206,
+          "mondrian_cqr_width": 8.27409162168277
+        }
+      ]
+    }
+  },
+  "business_unit_economics": {
+    "quantile_sweep": {
+      "economics_config": {
+        "cost_per_pad_min": 0.025,
+        "cost_per_late_min": 0.08,
+        "severe_sla_minutes": 10.0,
+        "severe_sla_penalty_usd": 4.5,
+        "moderate_late_minutes": 5.0
+      },
+      "analytical_linear_newsvendor_tau": 0.7619047619047619,
+      "selected_optimal_tau": 0.75,
+      "selected_optimal_col": "q_0.75",
+      "selected_eval_summary": {
+        "tau": 0.75,
+        "col": "q_0.75",
+        "cal_cost_per_order_usd": 0.1526799147704936,
+        "cal_severe_sla_rate": 0.0044411547002220575,
+        "cal_late_rate": 0.25684678016284235,
+        "eval_cost_per_order_usd": 0.13138273960640984,
+        "eval_cost_per_1m_usd": 131382.73960640983,
+        "eval_conversion_cost_usd": 0.06799265981254016,
+        "eval_late_cost_usd": 0.05016451035963017,
+        "eval_sla_cost_usd": 0.01322556943423953,
+        "eval_late_rate_gt_0m": 0.24540778839088906,
+        "eval_moderate_late_rate_gt_5m": 0.015429831006612785,
+        "eval_severe_sla_rate_gt_10m": 0.0029390154298310064,
+        "eval_mean_padding_min": 2.7197063925016067,
+        "eval_mae_min": 3.3467627719969837
+      },
+      "sweep_table": [
+        {
+          "tau": 0.5,
+          "col": "q_0.5",
+          "cal_cost_per_order_usd": 0.18640978576940384,
+          "cal_severe_sla_rate": 0.0044411547002220575,
+          "cal_late_rate": 0.5092524056254626,
+          "eval_cost_per_order_usd": 0.17014952804538425,
+          "eval_cost_per_1m_usd": 170149.52804538424,
+          "eval_conversion_cost_usd": 0.032419999467497206,
+          "eval_late_cost_usd": 0.11789117442652775,
+          "eval_sla_cost_usd": 0.019838354151359296,
+          "eval_late_rate_gt_0m": 0.5106539309331374,
+          "eval_moderate_late_rate_gt_5m": 0.0639235855988244,
+          "eval_severe_sla_rate_gt_10m": 0.00440852314474651,
+          "eval_mean_padding_min": 1.2967999786998883,
+          "eval_mae_min": 2.770439659031485
+        },
+        {
+          "tau": 0.65,
+          "col": "q_0.65",
+          "cal_cost_per_order_usd": 0.15950518308920547,
+          "cal_severe_sla_rate": 0.0044411547002220575,
+          "cal_late_rate": 0.3545521835677276,
+          "eval_cost_per_order_usd": 0.1404990383013862,
+          "eval_cost_per_1m_usd": 140499.0383013862,
+          "eval_conversion_cost_usd": 0.05092583462569952,
+          "eval_late_cost_usd": 0.07304124188288728,
+          "eval_sla_cost_usd": 0.01653196179279941,
+          "eval_late_rate_gt_0m": 0.3526818515797208,
+          "eval_moderate_late_rate_gt_5m": 0.03306392358559882,
+          "eval_severe_sla_rate_gt_10m": 0.0036737692872887582,
+          "eval_mean_padding_min": 2.0370333850279803,
+          "eval_mae_min": 2.9500489085640718
+        },
+        {
+          "tau": 0.7,
+          "col": "q_0.7",
+          "cal_cost_per_order_usd": 0.15477111758686402,
+          "cal_severe_sla_rate": 0.0044411547002220575,
+          "cal_late_rate": 0.30421909696521093,
+          "eval_cost_per_order_usd": 0.1329547440139712,
+          "eval_cost_per_1m_usd": 132954.7440139712,
+          "eval_conversion_cost_usd": 0.05897722657506432,
+          "eval_late_cost_usd": 0.06075194800466733,
+          "eval_sla_cost_usd": 0.01322556943423953,
+          "eval_late_rate_gt_0m": 0.29831006612784716,
+          "eval_moderate_late_rate_gt_5m": 0.025716385011021307,
+          "eval_severe_sla_rate_gt_10m": 0.0029390154298310064,
+          "eval_mean_padding_min": 2.3590890630025725,
+          "eval_mae_min": 3.118488413060914
+        },
+        {
+          "tau": 0.75,
+          "col": "q_0.75",
+          "cal_cost_per_order_usd": 0.1526799147704936,
+          "cal_severe_sla_rate": 0.0044411547002220575,
+          "cal_late_rate": 0.25684678016284235,
+          "eval_cost_per_order_usd": 0.13138273960640984,
+          "eval_cost_per_1m_usd": 131382.73960640983,
+          "eval_conversion_cost_usd": 0.06799265981254016,
+          "eval_late_cost_usd": 0.05016451035963017,
+          "eval_sla_cost_usd": 0.01322556943423953,
+          "eval_late_rate_gt_0m": 0.24540778839088906,
+          "eval_moderate_late_rate_gt_5m": 0.015429831006612785,
+          "eval_severe_sla_rate_gt_10m": 0.0029390154298310064,
+          "eval_mean_padding_min": 2.7197063925016067,
+          "eval_mae_min": 3.3467627719969837
+        },
+        {
+          "tau": 0.8,
+          "col": "q_0.8",
+          "cal_cost_per_order_usd": 0.15364531482640306,
+          "cal_severe_sla_rate": 0.0044411547002220575,
+          "cal_late_rate": 0.19689119170984457,
+          "eval_cost_per_order_usd": 0.1326597974732094,
+          "eval_cost_per_1m_usd": 132659.79747320942,
+          "eval_conversion_cost_usd": 0.07900320851500502,
+          "eval_late_cost_usd": 0.040431019523964856,
+          "eval_sla_cost_usd": 0.01322556943423953,
+          "eval_late_rate_gt_0m": 0.19103600293901543,
+          "eval_moderate_late_rate_gt_5m": 0.011021307861866276,
+          "eval_severe_sla_rate_gt_10m": 0.0029390154298310064,
+          "eval_mean_padding_min": 3.1601283406002003,
+          "eval_mae_min": 3.6655160846497608
+        },
+        {
+          "tau": 0.85,
+          "col": "q_0.85",
+          "cal_cost_per_order_usd": 0.15956318116906815,
+          "cal_severe_sla_rate": 0.0044411547002220575,
+          "cal_late_rate": 0.13545521835677277,
+          "eval_cost_per_order_usd": 0.13844830003501088,
+          "eval_cost_per_1m_usd": 138448.30003501088,
+          "eval_conversion_cost_usd": 0.09417277937529697,
+          "eval_late_cost_usd": 0.03104995122547439,
+          "eval_sla_cost_usd": 0.01322556943423953,
+          "eval_late_rate_gt_0m": 0.13592946362968406,
+          "eval_moderate_late_rate_gt_5m": 0.00881704628949302,
+          "eval_severe_sla_rate_gt_10m": 0.0029390154298310064,
+          "eval_mean_padding_min": 3.7669111750118787,
+          "eval_mae_min": 4.155035565330309
+        },
+        {
+          "tau": 0.9,
+          "col": "q_0.9",
+          "cal_cost_per_order_usd": 0.17206563933720606,
+          "cal_severe_sla_rate": 0.0044411547002220575,
+          "cal_late_rate": 0.08660251665433012,
+          "eval_cost_per_order_usd": 0.1501006636238036,
+          "eval_cost_per_1m_usd": 150100.6636238036,
+          "eval_conversion_cost_usd": 0.11382278515351484,
+          "eval_late_cost_usd": 0.023052309036049226,
+          "eval_sla_cost_usd": 0.01322556943423953,
+          "eval_late_rate_gt_0m": 0.08743570903747244,
+          "eval_moderate_late_rate_gt_5m": 0.005143277002204262,
+          "eval_severe_sla_rate_gt_10m": 0.0029390154298310064,
+          "eval_mean_padding_min": 4.552911406140594,
+          "eval_mae_min": 4.841065269091208
+        }
+      ]
+    },
+    "august_strategy_comparison": {
+      "Flat Mean (Status Quo)": {
+        "total_cost_per_order_usd": 0.9425163290985872,
+        "total_cost_per_1m_orders_usd": 942516.3290985872,
+        "conversion_pad_cost_per_order_usd": 0.09710273826422461,
+        "mild_late_cost_per_order_usd": 0.2899396745963022,
+        "severe_sla_cost_per_order_usd": 0.5554739162380602,
+        "late_rate_gt_0m": 0.42836149889786923,
+        "moderate_late_rate_gt_5m": 0.24540778839088906,
+        "severe_sla_breach_rate_gt_10m": 0.12343864805290228,
+        "mean_padding_min": 3.8841095305689843,
+        "mean_lateness_min": 3.6242459324537784,
+        "mae_min": 7.508355463022761
+      },
+      "Global Physics Baseline": {
+        "total_cost_per_order_usd": 0.38700265439427306,
+        "total_cost_per_1m_orders_usd": 387002.65439427306,
+        "conversion_pad_cost_per_order_usd": 0.06308319470772272,
+        "mild_late_cost_per_order_usd": 0.1817445882684754,
+        "severe_sla_cost_per_order_usd": 0.14217487141807494,
+        "late_rate_gt_0m": 0.5040411462160176,
+        "moderate_late_rate_gt_5m": 0.16605437178545188,
+        "severe_sla_breach_rate_gt_10m": 0.03159441587068332,
+        "mean_padding_min": 2.5233277883089094,
+        "mean_lateness_min": 2.2718073533559426,
+        "mae_min": 4.7951351416648516
+      },
+      "HistGBR (L1) (Tier 2)": {
+        "total_cost_per_order_usd": 0.17863481388077115,
+        "total_cost_per_1m_orders_usd": 178634.81388077117,
+        "conversion_pad_cost_per_order_usd": 0.034708672762815765,
+        "mild_late_cost_per_order_usd": 0.12078139460803622,
+        "severe_sla_cost_per_order_usd": 0.023144746509919177,
+        "late_rate_gt_0m": 0.5047759000734754,
+        "moderate_late_rate_gt_5m": 0.07567964731814843,
+        "severe_sla_breach_rate_gt_10m": 0.005143277002204262,
+        "mean_padding_min": 1.3883469105126303,
+        "mean_lateness_min": 1.5097674326004527,
+        "mae_min": 2.898114343113083
+      },
+      "Physics-Huber Point (\u03c4=0.50)": {
+        "total_cost_per_order_usd": 0.16615700617665843,
+        "total_cost_per_1m_orders_usd": 166157.00617665844,
+        "conversion_pad_cost_per_order_usd": 0.0325329488538112,
+        "mild_late_cost_per_order_usd": 0.11709209553004782,
+        "severe_sla_cost_per_order_usd": 0.01653196179279941,
+        "late_rate_gt_0m": 0.5091844232182219,
+        "moderate_late_rate_gt_5m": 0.06318883174136664,
+        "severe_sla_breach_rate_gt_10m": 0.0036737692872887582,
+        "mean_padding_min": 1.3013179541524482,
+        "mean_lateness_min": 1.4636511941255979,
+        "mae_min": 2.7649691482780456
+      },
+      "Optimal Promise (\u03c4*=0.75)": {
+        "total_cost_per_order_usd": 0.13138273960640984,
+        "total_cost_per_1m_orders_usd": 131382.73960640983,
+        "conversion_pad_cost_per_order_usd": 0.06799265981254016,
+        "mild_late_cost_per_order_usd": 0.05016451035963017,
+        "severe_sla_cost_per_order_usd": 0.01322556943423953,
+        "late_rate_gt_0m": 0.24540778839088906,
+        "moderate_late_rate_gt_5m": 0.015429831006612785,
+        "severe_sla_breach_rate_gt_10m": 0.0029390154298310064,
+        "mean_padding_min": 2.7197063925016067,
+        "mean_lateness_min": 0.627056379495377,
+        "mae_min": 3.3467627719969837
+      }
+    },
+    "cfo_sensitivity_matrix": [
+      {
+        "conversion_scenario": "Low Conversion Elasticity ($0.015/m)",
+        "sla_scenario": "Conservative SLA Penalty ($2.50)",
+        "cost_per_pad_min": 0.015,
+        "severe_sla_penalty_usd": 2.5,
+        "baseline_cost_per_1m_usd": 656797.9376870927,
+        "point_l1_cost_per_1m_usd": 145796.28806055646,
+        "optimal_promise_cost_per_1m_usd": 98307.6448217318,
+        "savings_vs_baseline_per_1m_usd": 558490.2928653609,
+        "savings_vs_point_l1_per_1m_usd": 47488.64323882466
+      },
+      {
+        "conversion_scenario": "Low Conversion Elasticity ($0.015/m)",
+        "sla_scenario": "Base SLA Penalty ($4.50)",
+        "cost_per_pad_min": 0.015,
+        "severe_sla_penalty_usd": 4.5,
+        "baseline_cost_per_1m_usd": 903675.2337928972,
+        "point_l1_cost_per_1m_usd": 153143.82663513397,
+        "optimal_promise_cost_per_1m_usd": 104185.6756813938,
+        "savings_vs_baseline_per_1m_usd": 799489.5581115034,
+        "savings_vs_point_l1_per_1m_usd": 48958.15095374017
+      },
+      {
+        "conversion_scenario": "Low Conversion Elasticity ($0.015/m)",
+        "sla_scenario": "High LTV/DashPass Penalty ($7.50)",
+        "cost_per_pad_min": 0.015,
+        "severe_sla_penalty_usd": 7.5,
+        "baseline_cost_per_1m_usd": 1273991.177951604,
+        "point_l1_cost_per_1m_usd": 164165.13449700022,
+        "optimal_promise_cost_per_1m_usd": 113002.72197088682,
+        "savings_vs_baseline_per_1m_usd": 1160988.455980717,
+        "savings_vs_point_l1_per_1m_usd": 51162.4125261134
+      },
+      {
+        "conversion_scenario": "Base Conversion Elasticity ($0.025/m)",
+        "sla_scenario": "Conservative SLA Penalty ($2.50)",
+        "cost_per_pad_min": 0.025,
+        "severe_sla_penalty_usd": 2.5,
+        "baseline_cost_per_1m_usd": 695639.0329927827,
+        "point_l1_cost_per_1m_usd": 158809.46760208093,
+        "optimal_promise_cost_per_1m_usd": 125504.70874674783,
+        "savings_vs_baseline_per_1m_usd": 570134.3242460348,
+        "savings_vs_point_l1_per_1m_usd": 33304.7588553331
+      },
+      {
+        "conversion_scenario": "Base Conversion Elasticity ($0.025/m)",
+        "sla_scenario": "Base SLA Penalty ($4.50)",
+        "cost_per_pad_min": 0.025,
+        "severe_sla_penalty_usd": 4.5,
+        "baseline_cost_per_1m_usd": 942516.3290985872,
+        "point_l1_cost_per_1m_usd": 166157.00617665844,
+        "optimal_promise_cost_per_1m_usd": 131382.73960640983,
+        "savings_vs_baseline_per_1m_usd": 811133.5894921774,
+        "savings_vs_point_l1_per_1m_usd": 34774.26657024861
+      },
+      {
+        "conversion_scenario": "Base Conversion Elasticity ($0.025/m)",
+        "sla_scenario": "High LTV/DashPass Penalty ($7.50)",
+        "cost_per_pad_min": 0.025,
+        "severe_sla_penalty_usd": 7.5,
+        "baseline_cost_per_1m_usd": 1312832.273257294,
+        "point_l1_cost_per_1m_usd": 177178.31403852472,
+        "optimal_promise_cost_per_1m_usd": 140199.7858959029,
+        "savings_vs_baseline_per_1m_usd": 1172632.487361391,
+        "savings_vs_point_l1_per_1m_usd": 36978.52814262183
+      },
+      {
+        "conversion_scenario": "High Conversion Elasticity ($0.040/m)",
+        "sla_scenario": "Conservative SLA Penalty ($2.50)",
+        "cost_per_pad_min": 0.04,
+        "severe_sla_penalty_usd": 2.5,
+        "baseline_cost_per_1m_usd": 753900.6759513172,
+        "point_l1_cost_per_1m_usd": 178329.23691436765,
+        "optimal_promise_cost_per_1m_usd": 166300.30463427195,
+        "savings_vs_baseline_per_1m_usd": 587600.3713170453,
+        "savings_vs_point_l1_per_1m_usd": 12028.932280095702
+      },
+      {
+        "conversion_scenario": "High Conversion Elasticity ($0.040/m)",
+        "sla_scenario": "Base SLA Penalty ($4.50)",
+        "cost_per_pad_min": 0.04,
+        "severe_sla_penalty_usd": 4.5,
+        "baseline_cost_per_1m_usd": 1000777.9720571217,
+        "point_l1_cost_per_1m_usd": 185676.77548894516,
+        "optimal_promise_cost_per_1m_usd": 172178.33549393396,
+        "savings_vs_baseline_per_1m_usd": 828599.6365631877,
+        "savings_vs_point_l1_per_1m_usd": 13498.439995011198
+      },
+      {
+        "conversion_scenario": "High Conversion Elasticity ($0.040/m)",
+        "sla_scenario": "High LTV/DashPass Penalty ($7.50)",
+        "cost_per_pad_min": 0.04,
+        "severe_sla_penalty_usd": 7.5,
+        "baseline_cost_per_1m_usd": 1371093.9162158286,
+        "point_l1_cost_per_1m_usd": 196698.08335081142,
+        "optimal_promise_cost_per_1m_usd": 180995.38178342697,
+        "savings_vs_baseline_per_1m_usd": 1190098.5344324016,
+        "savings_vs_point_l1_per_1m_usd": 15702.701567384443
+      }
+    ]
+  },
+  "mlops_readiness": {
+    "model_tier_efficiency_benchmarks": [
+      {
+        "fit_seconds": 0.25382012501358986,
+        "artifact_size_kb": 10.3896484375,
+        "single_order_p50_ms": 12.660291511565447,
+        "single_order_p99_ms": 13.284726589918137,
+        "batch_1000_ms": 17.166541889309883,
+        "throughput_orders_per_sec": 58252.85060019745,
+        "short_label": "Physics-Huber (T1)",
+        "model": "Tier 1A: Physics-Huber Robust Linear",
+        "july_mae": 2.9751721733217584,
+        "august_mae": 2.7649691482780456
+      },
+      {
+        "fit_seconds": 1.5023872926831245,
+        "artifact_size_kb": 4.1640625,
+        "single_order_p50_ms": 12.613603845238686,
+        "single_order_p99_ms": 19.820167692378156,
+        "batch_1000_ms": 16.06920827180147,
+        "throughput_orders_per_sec": 62230.81953295842,
+        "short_label": "Physics-L1 QR (T1)",
+        "model": "Tier 1B: Physics-L1 Quantile Linear",
+        "july_mae": 2.9785086888944865,
+        "august_mae": 2.770439659031485
+      },
+      {
+        "fit_seconds": 0.6475908337160945,
+        "artifact_size_kb": 14.1455078125,
+        "single_order_p50_ms": 15.811437275260687,
+        "single_order_p99_ms": 25.463557820767154,
+        "batch_1000_ms": 24.64416716247797,
+        "throughput_orders_per_sec": 40577.55303342335,
+        "short_label": "Spline+Ridge (T1)",
+        "model": "Tier 1C: Spline + RidgeCV",
+        "july_mae": 3.0914619748329035,
+        "august_mae": 2.8609333050916126
+      },
+      {
+        "fit_seconds": 1.9584969161078334,
+        "artifact_size_kb": 688.146484375,
+        "single_order_p50_ms": 32.52595756202936,
+        "single_order_p99_ms": 84.64008360169798,
+        "batch_1000_ms": 44.32458337396383,
+        "throughput_orders_per_sec": 22560.84375487662,
+        "short_label": "HistGBR L1 (T2)",
+        "model": "Tier 2: HistGradientBoosting (L1)",
+        "july_mae": 3.131498526363297,
+        "august_mae": 2.898114343113083
+      },
+      {
+        "fit_seconds": 1.0052772499620914,
+        "artifact_size_kb": 197.021484375,
+        "single_order_p50_ms": 55.134250316768885,
+        "single_order_p99_ms": 99.56782929599234,
+        "batch_1000_ms": 169.13887578994036,
+        "throughput_orders_per_sec": 5912.3013282998045,
+        "short_label": "Hybrid Huber+GBDT (T3)",
+        "model": "Tier 3: Hybrid Physics-Huber + Res-HistGBR",
+        "july_mae": 2.9663235857789245,
+        "august_mae": 2.760746870825831
+      }
+    ],
+    "covariate_drift_psi_ks": {
+      "july_validation": {
+        "n_rows": 1351,
+        "max_psi": 0.009919654693025652,
+        "overall_status": "stable",
+        "features": [
+          {
+            "feature": "distance_km",
+            "type": "numeric",
+            "psi": 0.009919654693025652,
+            "ks_stat": 0.04305476080361832,
+            "ks_p": 0.03576375113422903,
+            "status": "stable"
+          },
+          {
+            "feature": "restaurant_avg_prep_minutes",
+            "type": "numeric",
+            "psi": 0.006600926997544945,
+            "ks_stat": 0.01596116957125948,
+            "ks_p": 0.9419010403105863,
+            "status": "stable"
+          },
+          {
+            "feature": "items_count",
+            "type": "numeric",
+            "psi": 0.00411256190030458,
+            "ks_stat": 0.013975051819070538,
+            "ks_p": 0.9823335476551921,
+            "status": "stable"
+          },
+          {
+            "feature": "order_subtotal",
+            "type": "numeric",
+            "psi": 0.009202041852670543,
+            "ks_stat": 0.028586853913333654,
+            "ks_p": 0.3352567822172077,
+            "status": "stable"
+          },
+          {
+            "feature": "courier_trips_completed",
+            "type": "numeric",
+            "psi": 0.009230941198037112,
+            "ks_stat": 0.022144284323298333,
+            "ks_p": 0.6816615351095359,
+            "status": "stable"
+          },
+          {
+            "feature": "city_zone",
+            "type": "categorical",
+            "psi": 0.0007169534347633566,
+            "ks_stat": null,
+            "ks_p": null,
+            "status": "stable"
+          },
+          {
+            "feature": "courier_vehicle",
+            "type": "categorical",
+            "psi": 0.0005658598484007587,
+            "ks_stat": null,
+            "ks_p": null,
+            "status": "stable"
+          },
+          {
+            "feature": "weather",
+            "type": "categorical",
+            "psi": 0.003994425916179522,
+            "ks_stat": null,
+            "ks_p": null,
+            "status": "stable"
+          },
+          {
+            "feature": "cuisine",
+            "type": "categorical",
+            "psi": 0.004735027830801091,
+            "ks_stat": null,
+            "ks_p": null,
+            "status": "stable"
+          }
+        ]
+      },
+      "august_holdout": {
+        "n_rows": 1361,
+        "max_psi": 0.017365285495253353,
+        "overall_status": "stable",
+        "features": [
+          {
+            "feature": "distance_km",
+            "type": "numeric",
+            "psi": 0.006404912995322788,
+            "ks_stat": 0.019987166818026703,
+            "ks_p": 0.7708339474276623,
+            "status": "stable"
+          },
+          {
+            "feature": "restaurant_avg_prep_minutes",
+            "type": "numeric",
+            "psi": 0.011332584452632763,
+            "ks_stat": 0.03595778111004523,
+            "ks_p": 0.11829783138448785,
+            "status": "stable"
+          },
+          {
+            "feature": "items_count",
+            "type": "numeric",
+            "psi": 0.0013902306658278392,
+            "ks_stat": 0.00807492821977255,
+            "ks_p": 0.9999995050243904,
+            "status": "stable"
+          },
+          {
+            "feature": "order_subtotal",
+            "type": "numeric",
+            "psi": 0.0033384980802457845,
+            "ks_stat": 0.019360930880893176,
+            "ks_p": 0.80295028846643,
+            "status": "stable"
+          },
+          {
+            "feature": "courier_trips_completed",
+            "type": "numeric",
+            "psi": 0.017365285495253353,
+            "ks_stat": 0.04691970744283676,
+            "ks_p": 0.0198553306754967,
+            "status": "stable"
+          },
+          {
+            "feature": "city_zone",
+            "type": "categorical",
+            "psi": 0.0009173505347144577,
+            "ks_stat": null,
+            "ks_p": null,
+            "status": "stable"
+          },
+          {
+            "feature": "courier_vehicle",
+            "type": "categorical",
+            "psi": 0.0002077618362093944,
+            "ks_stat": null,
+            "ks_p": null,
+            "status": "stable"
+          },
+          {
+            "feature": "weather",
+            "type": "categorical",
+            "psi": 0.0016600212692016558,
+            "ks_stat": null,
+            "ks_p": null,
+            "status": "stable"
+          },
+          {
+            "feature": "cuisine",
+            "type": "categorical",
+            "psi": 0.009886802993934032,
+            "ks_stat": null,
+            "ks_p": null,
+            "status": "stable"
+          }
+        ]
+      },
+      "deliveries_test": {
+        "n_rows": 2000,
+        "max_psi": 0.008318536028827952,
+        "overall_status": "stable",
+        "features": [
+          {
+            "feature": "distance_km",
+            "type": "numeric",
+            "psi": 0.0065606790318049535,
+            "ks_stat": 0.026928895612708018,
+            "ks_p": 0.23809850169384497,
+            "status": "stable"
+          },
+          {
+            "feature": "restaurant_avg_prep_minutes",
+            "type": "numeric",
+            "psi": 0.006438449210859961,
+            "ks_stat": 0.031623298033282905,
+            "ks_p": 0.1069693972120231,
+            "status": "stable"
+          },
+          {
+            "feature": "items_count",
+            "type": "numeric",
+            "psi": 0.0012104723267002114,
+            "ks_stat": 0.010681543116490166,
+            "ks_p": 0.9957358697222909,
+            "status": "stable"
+          },
+          {
+            "feature": "order_subtotal",
+            "type": "numeric",
+            "psi": 0.0014900567214521869,
+            "ks_stat": 0.010206505295007565,
+            "ks_p": 0.997746321342091,
+            "status": "stable"
+          },
+          {
+            "feature": "courier_trips_completed",
+            "type": "numeric",
+            "psi": 0.008318536028827952,
+            "ks_stat": 0.034631932109729625,
+            "ks_p": 0.0684538789712492,
+            "status": "stable"
+          },
+          {
+            "feature": "city_zone",
+            "type": "categorical",
+            "psi": 0.0014982893104674092,
+            "ks_stat": null,
+            "ks_p": null,
+            "status": "stable"
+          },
+          {
+            "feature": "courier_vehicle",
+            "type": "categorical",
+            "psi": 0.0003881106024568621,
+            "ks_stat": null,
+            "ks_p": null,
+            "status": "stable"
+          },
+          {
+            "feature": "weather",
+            "type": "categorical",
+            "psi": 0.0027972281664025373,
+            "ks_stat": null,
+            "ks_p": null,
+            "status": "stable"
+          },
+          {
+            "feature": "cuisine",
+            "type": "categorical",
+            "psi": 0.00579914790524066,
+            "ks_stat": null,
+            "ks_p": null,
+            "status": "stable"
+          }
+        ]
+      }
+    },
+    "switchback_ab_experiment_design": {
+      "alpha": 0.05,
+      "power": 0.8,
+      "randomization_unit": "1-hour x city_zone Switchback blocks (SUTVA-safe)",
+      "orders_per_zone_hour_assumed": 120,
+      "intracluster_correlation_icc": 0.03,
+      "design_effect_vif": 4.57,
+      "mae_experiment": {
+        "mde_min": 0.2,
+        "baseline_abs_error_sd_min": 4.706579252313744,
+        "iid_orders_per_arm": 8694,
+        "switchback_orders_per_arm": 39732,
+        "switchback_zone_hours_per_arm": 332,
+        "estimated_days_across_5_zones_14h_day": 9.5
+      },
+      "severe_sla_experiment": {
+        "baseline_rate": 0.12343864805290228,
+        "target_rate": 0.10843864805290228,
+        "mde_abs_pp": 1.5,
+        "iid_orders_per_arm": 7150,
+        "switchback_orders_per_arm": 32676,
+        "switchback_zone_hours_per_arm": 273,
+        "estimated_days_across_5_zones_14h_day": 7.8
+      },
+      "guardrail_metrics": [
+        "Checkout Conversion Rate (non-inferiority margin: -0.25 pp)",
+        "Customer Support Contact Rate per 1,000 orders",
+        "Dasher Wait Time at Merchant (minutes)",
+        "CQR 80% Empirical Coverage in Adverse Weather (>= 78%)"
+      ]
     }
   },
   "ablation_forward": [
@@ -427,9 +1592,9 @@
       "active_groups": [
         "base"
       ],
-      "val_mae": 3.6712669977879306,
-      "ci_low": 3.371024582487467,
-      "ci_high": 4.032046903455215,
+      "val_mae": 3.668027077182305,
+      "ci_low": 3.3638474667119582,
+      "ci_high": 4.030236957336166,
       "delta_mae_vs_prev": NaN
     },
     {
@@ -439,10 +1604,10 @@
         "base",
         "temporal"
       ],
-      "val_mae": 3.4665349761160456,
-      "ci_low": 3.164860732682972,
-      "ci_high": 3.8141115424027343,
-      "delta_mae_vs_prev": -0.2047320216718851
+      "val_mae": 3.4060365165253708,
+      "ci_low": 3.0869166231417986,
+      "ci_high": 3.761003927349923,
+      "delta_mae_vs_prev": -0.26199056065693416
     },
     {
       "stage": 2,
@@ -452,10 +1617,10 @@
         "temporal",
         "physics"
       ],
-      "val_mae": 3.4441654929885415,
-      "ci_low": 3.143860935612987,
-      "ci_high": 3.809227010765199,
-      "delta_mae_vs_prev": -0.022369483127504086
+      "val_mae": 3.372624159688852,
+      "ci_low": 3.0599300631601647,
+      "ci_high": 3.721670409550991,
+      "delta_mae_vs_prev": -0.033412356836518775
     },
     {
       "stage": 3,
@@ -466,10 +1631,10 @@
         "physics",
         "weather_interaction"
       ],
-      "val_mae": 3.2470579174847223,
-      "ci_low": 2.9682258597306337,
-      "ci_high": 3.606688539125381,
-      "delta_mae_vs_prev": -0.1971075755038192
+      "val_mae": 3.1872077326386146,
+      "ci_low": 2.9006360432433604,
+      "ci_high": 3.5377906001096933,
+      "delta_mae_vs_prev": -0.18541642705023742
     },
     {
       "stage": 4,
@@ -481,10 +1646,10 @@
         "weather_interaction",
         "courier_experience"
       ],
-      "val_mae": 3.2023085220162115,
-      "ci_low": 2.9191089698652526,
-      "ci_high": 3.5560115397637517,
-      "delta_mae_vs_prev": -0.044749395468510755
+      "val_mae": 3.133454574129461,
+      "ci_low": 2.849626130493642,
+      "ci_high": 3.4730376897883843,
+      "delta_mae_vs_prev": -0.05375315850915374
     },
     {
       "stage": 5,
@@ -497,246 +1662,322 @@
         "courier_experience",
         "context"
       ],
-      "val_mae": 3.191062617917735,
-      "ci_low": 2.906689154903284,
-      "ci_high": 3.538420615663217,
-      "delta_mae_vs_prev": -0.0112459040984767
+      "val_mae": 3.131498526363297,
+      "ci_low": 2.841168442500775,
+      "ci_high": 3.4779007212963102,
+      "delta_mae_vs_prev": -0.00195604776616376
     }
   ],
   "ablation_leave_one_group_out": [
     {
       "removed_group": "base",
-      "val_mae_without_group": 3.255953694887101,
-      "ci_low": 2.972206674163467,
-      "ci_high": 3.5953455189537697,
-      "degradation_mae": 0.06489107696936625
+      "val_mae_without_group": 3.19286157337377,
+      "ci_low": 2.9056734440873826,
+      "ci_high": 3.5299884042443095,
+      "degradation_mae": 0.061363047010472904
     },
     {
       "removed_group": "temporal",
-      "val_mae_without_group": 3.422058594084334,
-      "ci_low": 3.1300856417020158,
-      "ci_high": 3.7764114361621064,
-      "degradation_mae": 0.23099597616659917
+      "val_mae_without_group": 3.1694925124983477,
+      "ci_low": 2.8849453692849685,
+      "ci_high": 3.5207808004132928,
+      "degradation_mae": 0.03799398613505067
     },
     {
       "removed_group": "physics",
-      "val_mae_without_group": 3.1546219191202303,
-      "ci_low": 2.863039857031747,
-      "ci_high": 3.5115543092904757,
-      "degradation_mae": -0.036440698797504556
+      "val_mae_without_group": 3.1259268039366117,
+      "ci_low": 2.834282593604366,
+      "ci_high": 3.4708770251300036,
+      "degradation_mae": -0.005571722426685355
     },
     {
       "removed_group": "weather_interaction",
-      "val_mae_without_group": 3.3709509852378567,
-      "ci_low": 3.068482004225796,
-      "ci_high": 3.7205930806365752,
-      "degradation_mae": 0.17988836732012192
+      "val_mae_without_group": 3.3075980464137764,
+      "ci_low": 2.99605805962512,
+      "ci_high": 3.647234287598093,
+      "degradation_mae": 0.17609952005047935
     },
     {
       "removed_group": "courier_experience",
-      "val_mae_without_group": 3.2357946780417945,
-      "ci_low": 2.9436918434864667,
-      "ci_high": 3.5978626147326302,
-      "degradation_mae": 0.044732060124059725
+      "val_mae_without_group": 3.199766726437872,
+      "ci_low": 2.917962354146142,
+      "ci_high": 3.5554577535323095,
+      "degradation_mae": 0.0682682000745749
     },
     {
       "removed_group": "context",
-      "val_mae_without_group": 3.2023085220162115,
-      "ci_low": 2.9191089698652526,
-      "ci_high": 3.5560115397637517,
-      "degradation_mae": 0.0112459040984767
+      "val_mae_without_group": 3.133454574129461,
+      "ci_low": 2.849626130493642,
+      "ci_high": 3.4730376897883843,
+      "degradation_mae": 0.00195604776616376
     }
   ],
   "validation_permutation_importance": [
     {
       "feature": "distance_km",
-      "mean_mae_increase": 5.142406094555829,
-      "std_mae_increase": 0.1174881951930796,
+      "mean_mae_increase": 5.70055320184725,
+      "std_mae_increase": 0.12535354309334273,
       "stable_mean_gt_std": true
     },
     {
       "feature": "restaurant_avg_prep_minutes",
-      "mean_mae_increase": 3.495716641677433,
-      "std_mae_increase": 0.09046369659787258,
+      "mean_mae_increase": 3.424929415172058,
+      "std_mae_increase": 0.09047524545049264,
       "stable_mean_gt_std": true
     },
     {
       "feature": "courier_vehicle",
-      "mean_mae_increase": 1.0270134830955173,
-      "std_mae_increase": 0.058943769238564876,
+      "mean_mae_increase": 1.0684249964678898,
+      "std_mae_increase": 0.05723521030666235,
       "stable_mean_gt_std": true
     },
     {
       "feature": "order_placed_at",
-      "mean_mae_increase": 0.5099703684652346,
-      "std_mae_increase": 0.03690859652154816,
+      "mean_mae_increase": 0.5799463145065766,
+      "std_mae_increase": 0.03928596996379503,
       "stable_mean_gt_std": true
     },
     {
       "feature": "items_count",
-      "mean_mae_increase": 0.40582814266515554,
-      "std_mae_increase": 0.04031910143307997,
-      "stable_mean_gt_std": true
-    },
-    {
-      "feature": "weather",
-      "mean_mae_increase": 0.3609478165256965,
-      "std_mae_increase": 0.030347904323199136,
-      "stable_mean_gt_std": true
-    },
-    {
-      "feature": "courier_trips_completed",
-      "mean_mae_increase": 0.09152155144897066,
-      "std_mae_increase": 0.023285443382130077,
+      "mean_mae_increase": 0.4312594730322174,
+      "std_mae_increase": 0.03953784275378753,
       "stable_mean_gt_std": true
     },
     {
       "feature": "city_zone",
-      "mean_mae_increase": 0.026119828657385172,
-      "std_mae_increase": 0.006987765252573062,
+      "mean_mae_increase": 0.40278836526788964,
+      "std_mae_increase": 0.02506490307551737,
+      "stable_mean_gt_std": true
+    },
+    {
+      "feature": "weather",
+      "mean_mae_increase": 0.3802821977927794,
+      "std_mae_increase": 0.02948279441798934,
+      "stable_mean_gt_std": true
+    },
+    {
+      "feature": "courier_trips_completed",
+      "mean_mae_increase": 0.08989448499744022,
+      "std_mae_increase": 0.017485374645541472,
       "stable_mean_gt_std": true
     },
     {
       "feature": "order_subtotal",
-      "mean_mae_increase": 0.006002288018883858,
-      "std_mae_increase": 0.01028674185872398,
-      "stable_mean_gt_std": false
+      "mean_mae_increase": 0.012639926452889376,
+      "std_mae_increase": 0.005236739539493073,
+      "stable_mean_gt_std": true
     },
     {
       "feature": "cuisine",
-      "mean_mae_increase": -0.0054843411150896715,
-      "std_mae_increase": 0.0025342820219444394,
-      "stable_mean_gt_std": false
+      "mean_mae_increase": 0.004193628583690235,
+      "std_mae_increase": 0.0014494092359953177,
+      "stable_mean_gt_std": true
     }
   ],
   "linear_bootstrap_coefficients": [
     {
       "feature": "intercept",
-      "coef": 3.981397496409316,
-      "ci95_low": 2.8287150913384416,
-      "ci95_high": 5.216424280645544,
+      "coef": 1.6906579406561653,
+      "hc3_se": 0.4068779890586472,
+      "hc3_p_value": 3.2500829498349685e-05,
+      "ci95_low": 0.9358801506031174,
+      "ci95_high": 2.469163033423175,
       "excludes_zero": true
     },
     {
       "feature": "restaurant_avg_prep_minutes",
-      "coef": 1.1915541997638819,
-      "ci95_low": 1.139552097505658,
-      "ci95_high": 1.2378879648903822,
+      "coef": 1.0202122321033342,
+      "hc3_se": 0.02095838462626929,
+      "hc3_p_value": 0.0,
+      "ci95_low": 0.9825870688437548,
+      "ci95_high": 1.0592448363733353,
       "excludes_zero": true
     },
     {
-      "feature": "distance_km",
-      "coef": -0.34157941745212367,
-      "ci95_low": -0.6437786425234127,
-      "ci95_high": -0.0003319819421908404,
+      "feature": "prep_x_peak",
+      "coef": 0.2519127815087169,
+      "hc3_se": 0.02665891766286701,
+      "hc3_p_value": 3.4053369671382335e-21,
+      "ci95_low": 0.20090606137311148,
+      "ci95_high": 0.3027375263342129,
       "excludes_zero": true
     },
     {
-      "feature": "travel_time_prior",
-      "coef": 0.6778945625335415,
-      "ci95_low": 0.6127649889255042,
-      "ci95_high": 0.7429649174545083,
+      "feature": "travel_time_prior_zv",
+      "coef": 0.7383520543434993,
+      "hc3_se": 0.007547530435657659,
+      "hc3_p_value": 0.0,
+      "ci95_low": 0.7239169284105522,
+      "ci95_high": 0.7533426102507574,
       "excludes_zero": true
     },
     {
       "feature": "items_count",
-      "coef": 0.7216249286887172,
-      "ci95_low": 0.6012588820366646,
-      "ci95_high": 0.8571920324438537,
+      "coef": 0.82875349393829,
+      "hc3_se": 0.03198123074651902,
+      "hc3_p_value": 4.6619154128919936e-148,
+      "ci95_low": 0.7653146862744923,
+      "ci95_high": 0.8886020378484365,
       "excludes_zero": true
     },
     {
-      "feature": "bad_weather_filled",
-      "coef": 1.7942094226150946,
-      "ci95_low": 0.7251983477115594,
-      "ci95_high": 3.088980726099744,
+      "feature": "is_rain_prob",
+      "coef": 0.7476527287139779,
+      "hc3_se": 0.2816509939773163,
+      "hc3_p_value": 0.007941754340255404,
+      "ci95_low": 0.21383779653124668,
+      "ci95_high": 1.3186877705865319,
       "excludes_zero": true
     },
     {
-      "feature": "dist_x_bad_weather_filled",
-      "coef": 0.4208081234010516,
-      "ci95_low": 0.17969672937102724,
-      "ci95_high": 0.6237055576763771,
+      "feature": "is_heavy_rain_prob",
+      "coef": 1.103217673520515,
+      "hc3_se": 0.5353869810686834,
+      "hc3_p_value": 0.039341348678945745,
+      "ci95_low": 0.15242749429597088,
+      "ci95_high": 2.1464922838729628,
       "excludes_zero": true
     },
     {
-      "feature": "is_dinner_peak",
-      "coef": 1.8268334885492274,
-      "ci95_low": 1.3311828661263367,
-      "ci95_high": 2.325565066410768,
+      "feature": "dist_x_rain",
+      "coef": 0.5280747151884577,
+      "hc3_se": 0.06568481049896616,
+      "hc3_p_value": 9.018694808325952e-16,
+      "ci95_low": 0.39251698648605626,
+      "ci95_high": 0.6594432425693246,
+      "excludes_zero": true
+    },
+    {
+      "feature": "dist_x_heavy_rain",
+      "coef": 1.1689846611307206,
+      "hc3_se": 0.10424576259133023,
+      "hc3_p_value": 3.491311458622238e-29,
+      "ci95_low": 0.943462443511922,
+      "ci95_high": 1.3589137820805735,
       "excludes_zero": true
     },
     {
       "feature": "is_lunch_peak",
-      "coef": 2.226380319004438,
-      "ci95_low": 1.672040414026292,
-      "ci95_high": 2.848536003595837,
+      "coef": 0.5041893748033239,
+      "hc3_se": 0.40029509227714927,
+      "hc3_p_value": 0.20783382405829454,
+      "ci95_low": -0.26544244294767955,
+      "ci95_high": 1.3239554007169791,
+      "excludes_zero": false
+    },
+    {
+      "feature": "is_dinner_peak",
+      "coef": 0.3679133347609986,
+      "hc3_se": 0.39252000084167077,
+      "hc3_p_value": 0.34859857977481046,
+      "ci95_low": -0.33459341393071695,
+      "ci95_high": 1.1504021454550146,
+      "excludes_zero": false
+    },
+    {
+      "feature": "is_weekend",
+      "coef": 1.1280389287048258,
+      "hc3_se": 0.11885688222889036,
+      "hc3_p_value": 2.2941542831834443e-21,
+      "ci95_low": 0.8957405962265228,
+      "ci95_high": 1.347973942828447,
       "excludes_zero": true
     },
     {
-      "feature": "log_trips_filled",
-      "coef": -0.5879975319905333,
-      "ci95_low": -0.7892395155439575,
-      "ci95_high": -0.42084951457806347,
+      "feature": "peak_x_downtown",
+      "coef": -1.1760176558371163,
+      "hc3_se": 0.16136911150929154,
+      "hc3_p_value": 3.1517536151213675e-13,
+      "ci95_low": -1.4995423401420793,
+      "ci95_high": -0.8791947721826443,
+      "excludes_zero": true
+    },
+    {
+      "feature": "log_courier_trips_imputed",
+      "coef": -0.5805015442479742,
+      "hc3_se": 0.04591945216278229,
+      "hc3_p_value": 1.2428094653185942e-36,
+      "ci95_low": -0.6653589318763132,
+      "ci95_high": -0.49534345898096405,
       "excludes_zero": true
     }
   ],
   "bootstrap_rank_stability": [
     {
       "feature": "travel_time_prior",
-      "mean_rank": 1.0,
-      "std_rank": 0.0,
+      "mean_rank": 1.04,
+      "std_rank": 0.2428783625395621,
       "min_rank": 1,
-      "max_rank": 1,
-      "rank_1_count": 100,
+      "max_rank": 3,
+      "rank_1_count": 97,
       "top_3_count": 100,
       "n_boot": 100
     },
     {
       "feature": "restaurant_avg_prep_minutes",
-      "mean_rank": 2.0,
-      "std_rank": 0.0,
-      "min_rank": 2,
+      "mean_rank": 1.97,
+      "std_rank": 0.1714466079977653,
+      "min_rank": 1,
       "max_rank": 2,
-      "rank_1_count": 0,
+      "rank_1_count": 3,
       "top_3_count": 100,
       "n_boot": 100
     },
     {
-      "feature": "prep_x_items",
-      "mean_rank": 3.06,
-      "std_rank": 0.23868325657594203,
+      "feature": "prep_x_peak",
+      "mean_rank": 3.1,
+      "std_rank": 0.30151134457776363,
       "min_rank": 3,
       "max_rank": 4,
       "rank_1_count": 0,
-      "top_3_count": 94,
+      "top_3_count": 90,
       "n_boot": 100
     },
     {
-      "feature": "hour_cos",
-      "mean_rank": 3.99,
-      "std_rank": 0.3331817837308952,
-      "min_rank": 3,
+      "feature": "travel_time_prior_zv",
+      "mean_rank": 3.89,
+      "std_rank": 0.3450955072018601,
+      "min_rank": 2,
+      "max_rank": 4,
+      "rank_1_count": 0,
+      "top_3_count": 10,
+      "n_boot": 100
+    },
+    {
+      "feature": "prep_x_items",
+      "mean_rank": 5.0,
+      "std_rank": 0.0,
+      "min_rank": 5,
       "max_rank": 5,
       "rank_1_count": 0,
-      "top_3_count": 6,
+      "top_3_count": 0,
       "n_boot": 100
     },
     {
       "feature": "distance_x_bad_weather",
-      "mean_rank": 5.05,
-      "std_rank": 0.35887028128263665,
-      "min_rank": 4,
-      "max_rank": 6,
+      "mean_rank": 6.45,
+      "std_rank": 0.5573204290227127,
+      "min_rank": 6,
+      "max_rank": 9,
       "rank_1_count": 0,
       "top_3_count": 0,
       "n_boot": 100
     },
     {
       "feature": "load_per_item",
-      "mean_rank": 7.16,
-      "std_rank": 1.7793427455272932,
-      "min_rank": 4,
+      "mean_rank": 6.59,
+      "std_rank": 0.5336173486192841,
+      "min_rank": 6,
+      "max_rank": 8,
+      "rank_1_count": 0,
+      "top_3_count": 0,
+      "n_boot": 100
+    },
+    {
+      "feature": "courier_trips_completed",
+      "mean_rank": 8.73,
+      "std_rank": 1.1621557815568706,
+      "min_rank": 7,
       "max_rank": 14,
       "rank_1_count": 0,
       "top_3_count": 0,
@@ -744,59 +1985,79 @@
     },
     {
       "feature": "dow_sin",
-      "mean_rank": 8.88,
-      "std_rank": 1.9242209495341906,
-      "min_rank": 6,
-      "max_rank": 14,
-      "rank_1_count": 0,
-      "top_3_count": 0,
-      "n_boot": 100
-    },
-    {
-      "feature": "prep_x_dinner_peak",
-      "mean_rank": 9.39,
-      "std_rank": 2.4572917670237753,
-      "min_rank": 5,
-      "max_rank": 15,
-      "rank_1_count": 0,
-      "top_3_count": 0,
-      "n_boot": 100
-    },
-    {
-      "feature": "courier_trips_completed",
-      "mean_rank": 9.41,
-      "std_rank": 2.060180437326652,
-      "min_rank": 6,
-      "max_rank": 18,
-      "rank_1_count": 0,
-      "top_3_count": 0,
-      "n_boot": 100
-    },
-    {
-      "feature": "distance_km",
-      "mean_rank": 9.43,
-      "std_rank": 2.4995151044904205,
-      "min_rank": 6,
-      "max_rank": 16,
-      "rank_1_count": 0,
-      "top_3_count": 0,
-      "n_boot": 100
-    },
-    {
-      "feature": "hour_sin_2",
-      "mean_rank": 10.29,
-      "std_rank": 2.606499258361372,
-      "min_rank": 6,
-      "max_rank": 16,
+      "mean_rank": 9.19,
+      "std_rank": 1.0607315943024962,
+      "min_rank": 8,
+      "max_rank": 13,
       "rank_1_count": 0,
       "top_3_count": 0,
       "n_boot": 100
     },
     {
       "feature": "is_bad_weather",
-      "mean_rank": 11.05,
-      "std_rank": 3.3465646489340304,
-      "min_rank": 5,
+      "mean_rank": 9.92,
+      "std_rank": 1.1342242487553538,
+      "min_rank": 7,
+      "max_rank": 13,
+      "rank_1_count": 0,
+      "top_3_count": 0,
+      "n_boot": 100
+    },
+    {
+      "feature": "distance_km",
+      "mean_rank": 10.97,
+      "std_rank": 1.3367758589119183,
+      "min_rank": 8,
+      "max_rank": 14,
+      "rank_1_count": 0,
+      "top_3_count": 0,
+      "n_boot": 100
+    },
+    {
+      "feature": "dist_x_heavy_rain",
+      "mean_rank": 11.69,
+      "std_rank": 0.971253485622231,
+      "min_rank": 8,
+      "max_rank": 14,
+      "rank_1_count": 0,
+      "top_3_count": 0,
+      "n_boot": 100
+    },
+    {
+      "feature": "courier_vehicle_bike",
+      "mean_rank": 13.03,
+      "std_rank": 1.6109160453141267,
+      "min_rank": 9,
+      "max_rank": 21,
+      "rank_1_count": 0,
+      "top_3_count": 0,
+      "n_boot": 100
+    },
+    {
+      "feature": "order_subtotal",
+      "mean_rank": 14.52,
+      "std_rank": 1.5273929726593916,
+      "min_rank": 11,
+      "max_rank": 22,
+      "rank_1_count": 0,
+      "top_3_count": 0,
+      "n_boot": 100
+    },
+    {
+      "feature": "subtotal_per_item",
+      "mean_rank": 17.29,
+      "std_rank": 2.4875244275740847,
+      "min_rank": 13,
+      "max_rank": 24,
+      "rank_1_count": 0,
+      "top_3_count": 0,
+      "n_boot": 100
+    },
+    {
+      "feature": "prep_ratio",
+      "mean_rank": 17.41,
+      "std_rank": 2.490770843321279,
+      "min_rank": 13,
       "max_rank": 23,
       "rank_1_count": 0,
       "top_3_count": 0,
@@ -804,98 +2065,28 @@
     },
     {
       "feature": "hour_sin",
-      "mean_rank": 12.09,
-      "std_rank": 1.5769488503967641,
-      "min_rank": 8,
-      "max_rank": 16,
-      "rank_1_count": 0,
-      "top_3_count": 0,
-      "n_boot": 100
-    },
-    {
-      "feature": "courier_vehicle_bike",
-      "mean_rank": 14.28,
-      "std_rank": 2.5823018468573404,
-      "min_rank": 9,
-      "max_rank": 24,
-      "rank_1_count": 0,
-      "top_3_count": 0,
-      "n_boot": 100
-    },
-    {
-      "feature": "weather_heavy_rain",
-      "mean_rank": 14.88,
-      "std_rank": 1.7013363731330304,
-      "min_rank": 10,
-      "max_rank": 20,
-      "rank_1_count": 0,
-      "top_3_count": 0,
-      "n_boot": 100
-    },
-    {
-      "feature": "subtotal_per_item",
-      "mean_rank": 17.76,
-      "std_rank": 1.8208667044996887,
-      "min_rank": 14,
-      "max_rank": 22,
-      "rank_1_count": 0,
-      "top_3_count": 0,
-      "n_boot": 100
-    },
-    {
-      "feature": "prep_ratio",
-      "mean_rank": 17.87,
-      "std_rank": 2.1065314494388034,
+      "mean_rank": 18.75,
+      "std_rank": 2.7720648322763726,
       "min_rank": 13,
-      "max_rank": 22,
-      "rank_1_count": 0,
-      "top_3_count": 0,
-      "n_boot": 100
-    },
-    {
-      "feature": "order_subtotal",
-      "mean_rank": 18.27,
-      "std_rank": 2.2601287171711744,
-      "min_rank": 14,
       "max_rank": 25,
       "rank_1_count": 0,
       "top_3_count": 0,
       "n_boot": 100
     },
     {
-      "feature": "log_courier_trips",
-      "mean_rank": 18.94,
-      "std_rank": 3.581151555665644,
-      "min_rank": 9,
-      "max_rank": 26,
-      "rank_1_count": 0,
-      "top_3_count": 0,
-      "n_boot": 100
-    },
-    {
       "feature": "items_x_log_trips",
-      "mean_rank": 19.46,
-      "std_rank": 1.6902572872109431,
-      "min_rank": 16,
-      "max_rank": 23,
+      "mean_rank": 19.33,
+      "std_rank": 2.6133109151790457,
+      "min_rank": 15,
+      "max_rank": 27,
       "rank_1_count": 0,
       "top_3_count": 0,
       "n_boot": 100
     },
     {
-      "feature": "hour_cos_2",
-      "mean_rank": 20.72,
-      "std_rank": 3.2600427585967013,
-      "min_rank": 14,
-      "max_rank": 30,
-      "rank_1_count": 0,
-      "top_3_count": 0,
-      "n_boot": 100
-    },
-    {
-      "feature": "dow_cos",
-      "mean_rank": 22.44,
-      "std_rank": 2.804469736875494,
+      "feature": "hour_sin_2",
+      "mean_rank": 19.42,
+      "std_rank": 3.025748091819859,
       "min_rank": 14,
       "max_rank": 28,
       "rank_1_count": 0,
@@ -903,79 +2094,109 @@
       "n_boot": 100
     },
     {
-      "feature": "city_zone_downtown",
-      "mean_rank": 22.8,
-      "std_rank": 3.5731885995111936,
-      "min_rank": 15,
-      "max_rank": 33,
+      "feature": "prep_x_dinner_peak",
+      "mean_rank": 20.4,
+      "std_rank": 4.748205402618399,
+      "min_rank": 13,
+      "max_rank": 36,
       "rank_1_count": 0,
       "top_3_count": 0,
       "n_boot": 100
     },
     {
-      "feature": "month_sin",
-      "mean_rank": 24.5,
-      "std_rank": 2.9490625115398448,
-      "min_rank": 15,
-      "max_rank": 31,
+      "feature": "hour_cos",
+      "mean_rank": 21.11,
+      "std_rank": 3.0480826892996324,
+      "min_rank": 14,
+      "max_rank": 28,
+      "rank_1_count": 0,
+      "top_3_count": 0,
+      "n_boot": 100
+    },
+    {
+      "feature": "dow_cos",
+      "mean_rank": 22.63,
+      "std_rank": 4.32202487150398,
+      "min_rank": 12,
+      "max_rank": 35,
+      "rank_1_count": 0,
+      "top_3_count": 0,
+      "n_boot": 100
+    },
+    {
+      "feature": "is_peak",
+      "mean_rank": 24.34,
+      "std_rank": 5.150698687527448,
+      "min_rank": 14,
+      "max_rank": 37,
       "rank_1_count": 0,
       "top_3_count": 0,
       "n_boot": 100
     },
     {
       "feature": "courier_vehicle_scooter",
-      "mean_rank": 25.3,
-      "std_rank": 4.207977032621579,
-      "min_rank": 17,
-      "max_rank": 40,
+      "mean_rank": 25.49,
+      "std_rank": 6.429878174066235,
+      "min_rank": 15,
+      "max_rank": 46,
+      "rank_1_count": 0,
+      "top_3_count": 0,
+      "n_boot": 100
+    },
+    {
+      "feature": "month_sin",
+      "mean_rank": 25.86,
+      "std_rank": 4.223598924943972,
+      "min_rank": 15,
+      "max_rank": 37,
       "rank_1_count": 0,
       "top_3_count": 0,
       "n_boot": 100
     },
     {
       "feature": "weather_clear",
-      "mean_rank": 29.4,
-      "std_rank": 4.050190168873605,
-      "min_rank": 23,
-      "max_rank": 41,
-      "rank_1_count": 0,
-      "top_3_count": 0,
-      "n_boot": 100
-    },
-    {
-      "feature": "courier_vehicle_car",
-      "mean_rank": 30.15,
-      "std_rank": 3.7291507956323855,
-      "min_rank": 23,
-      "max_rank": 40,
-      "rank_1_count": 0,
-      "top_3_count": 0,
-      "n_boot": 100
-    },
-    {
-      "feature": "month_cos",
-      "mean_rank": 30.44,
-      "std_rank": 3.3403562381847536,
-      "min_rank": 24,
-      "max_rank": 38,
-      "rank_1_count": 0,
-      "top_3_count": 0,
-      "n_boot": 100
-    },
-    {
-      "feature": "items_count",
-      "mean_rank": 30.97,
-      "std_rank": 4.593484626087369,
-      "min_rank": 22,
+      "mean_rank": 26.05,
+      "std_rank": 6.070919255439048,
+      "min_rank": 15,
       "max_rank": 42,
       "rank_1_count": 0,
       "top_3_count": 0,
       "n_boot": 100
     },
     {
-      "feature": "is_lunch_peak",
-      "mean_rank": 31.01,
-      "std_rank": 7.408015042417697,
+      "feature": "hour_cos_2",
+      "mean_rank": 27.69,
+      "std_rank": 4.16986543880948,
+      "min_rank": 18,
+      "max_rank": 38,
+      "rank_1_count": 0,
+      "top_3_count": 0,
+      "n_boot": 100
+    },
+    {
+      "feature": "dist_x_rain",
+      "mean_rank": 28.68,
+      "std_rank": 4.668571040003092,
+      "min_rank": 15,
+      "max_rank": 43,
+      "rank_1_count": 0,
+      "top_3_count": 0,
+      "n_boot": 100
+    },
+    {
+      "feature": "items_count",
+      "mean_rank": 29.98,
+      "std_rank": 5.404786505655628,
+      "min_rank": 17,
+      "max_rank": 44,
+      "rank_1_count": 0,
+      "top_3_count": 0,
+      "n_boot": 100
+    },
+    {
+      "feature": "city_zone_suburbs_south",
+      "mean_rank": 31.33,
+      "std_rank": 7.318242047559418,
       "min_rank": 15,
       "max_rank": 47,
       "rank_1_count": 0,
@@ -983,537 +2204,673 @@
       "n_boot": 100
     },
     {
-      "feature": "city_zone_uptown",
-      "mean_rank": 31.41,
-      "std_rank": 5.460778425288927,
-      "min_rank": 21,
-      "max_rank": 47,
-      "rank_1_count": 0,
-      "top_3_count": 0,
-      "n_boot": 100
-    },
-    {
-      "feature": "city_zone_midtown",
-      "mean_rank": 32.11,
-      "std_rank": 4.739464658853914,
-      "min_rank": 22,
+      "feature": "month_cos",
+      "mean_rank": 32.99,
+      "std_rank": 4.639520612644319,
+      "min_rank": 16,
       "max_rank": 44,
       "rank_1_count": 0,
       "top_3_count": 0,
       "n_boot": 100
     },
     {
+      "feature": "is_heavy_rain_prob",
+      "mean_rank": 33.77,
+      "std_rank": 5.222049212693996,
+      "min_rank": 24,
+      "max_rank": 50,
+      "rank_1_count": 0,
+      "top_3_count": 0,
+      "n_boot": 100
+    },
+    {
+      "feature": "city_zone_downtown",
+      "mean_rank": 34.1,
+      "std_rank": 7.008652660905099,
+      "min_rank": 17,
+      "max_rank": 49,
+      "rank_1_count": 0,
+      "top_3_count": 0,
+      "n_boot": 100
+    },
+    {
       "feature": "is_weekend",
-      "mean_rank": 33.61,
-      "std_rank": 6.8207867077875495,
-      "min_rank": 23,
-      "max_rank": 48,
+      "mean_rank": 34.12,
+      "std_rank": 6.037391904630757,
+      "min_rank": 20,
+      "max_rank": 52,
       "rank_1_count": 0,
       "top_3_count": 0,
       "n_boot": 100
     },
     {
       "feature": "cuisine_indian",
-      "mean_rank": 33.88,
-      "std_rank": 5.98192563840728,
+      "mean_rank": 34.68,
+      "std_rank": 7.7131397791382765,
+      "min_rank": 16,
+      "max_rank": 52,
+      "rank_1_count": 0,
+      "top_3_count": 0,
+      "n_boot": 100
+    },
+    {
+      "feature": "city_zone_midtown",
+      "mean_rank": 36.12,
+      "std_rank": 5.121316118721708,
       "min_rank": 23,
       "max_rank": 47,
+      "rank_1_count": 0,
+      "top_3_count": 0,
+      "n_boot": 100
+    },
+    {
+      "feature": "peak_x_downtown",
+      "mean_rank": 36.82,
+      "std_rank": 5.907331517408317,
+      "min_rank": 23,
+      "max_rank": 50,
+      "rank_1_count": 0,
+      "top_3_count": 0,
+      "n_boot": 100
+    },
+    {
+      "feature": "courier_vehicle_car",
+      "mean_rank": 37.67,
+      "std_rank": 5.02127795717707,
+      "min_rank": 26,
+      "max_rank": 48,
       "rank_1_count": 0,
       "top_3_count": 0,
       "n_boot": 100
     },
     {
       "feature": "weather_cloudy",
-      "mean_rank": 34.77,
-      "std_rank": 4.317816039797823,
-      "min_rank": 23,
-      "max_rank": 45,
-      "rank_1_count": 0,
-      "top_3_count": 0,
-      "n_boot": 100
-    },
-    {
-      "feature": "cuisine_thai",
-      "mean_rank": 37.24,
-      "std_rank": 4.313755306978463,
-      "min_rank": 25,
-      "max_rank": 47,
+      "mean_rank": 39.39,
+      "std_rank": 5.106729566825217,
+      "min_rank": 28,
+      "max_rank": 51,
       "rank_1_count": 0,
       "top_3_count": 0,
       "n_boot": 100
     },
     {
       "feature": "cuisine_pizza",
-      "mean_rank": 37.43,
-      "std_rank": 5.0637451704756185,
-      "min_rank": 24,
-      "max_rank": 47,
+      "mean_rank": 40.67,
+      "std_rank": 6.698492216894632,
+      "min_rank": 23,
+      "max_rank": 51,
       "rank_1_count": 0,
       "top_3_count": 0,
       "n_boot": 100
     },
     {
-      "feature": "cuisine_burgers",
-      "mean_rank": 38.16,
-      "std_rank": 5.947106927580907,
+      "feature": "cuisine_thai",
+      "mean_rank": 40.91,
+      "std_rank": 4.946368936559995,
       "min_rank": 25,
-      "max_rank": 48,
+      "max_rank": 51,
       "rank_1_count": 0,
       "top_3_count": 0,
       "n_boot": 100
     },
     {
-      "feature": "cuisine_sushi",
-      "mean_rank": 38.72,
-      "std_rank": 5.28401439067004,
-      "min_rank": 27,
-      "max_rank": 48,
-      "rank_1_count": 0,
-      "top_3_count": 0,
-      "n_boot": 100
-    },
-    {
-      "feature": "cuisine_chinese",
-      "mean_rank": 39.83,
-      "std_rank": 4.357867609394542,
-      "min_rank": 28,
-      "max_rank": 49,
-      "rank_1_count": 0,
-      "top_3_count": 0,
-      "n_boot": 100
-    },
-    {
-      "feature": "city_zone_suburbs_south",
-      "mean_rank": 40.36,
-      "std_rank": 5.413264665932597,
-      "min_rank": 28,
-      "max_rank": 48,
+      "feature": "city_zone_uptown",
+      "mean_rank": 41.06,
+      "std_rank": 5.062877370895652,
+      "min_rank": 26,
+      "max_rank": 52,
       "rank_1_count": 0,
       "top_3_count": 0,
       "n_boot": 100
     },
     {
       "feature": "cuisine_salads",
-      "mean_rank": 40.57,
-      "std_rank": 5.261360963849486,
-      "min_rank": 27,
-      "max_rank": 48,
+      "mean_rank": 41.34,
+      "std_rank": 7.325367574464103,
+      "min_rank": 26,
+      "max_rank": 52,
+      "rank_1_count": 0,
+      "top_3_count": 0,
+      "n_boot": 100
+    },
+    {
+      "feature": "cuisine_sushi",
+      "mean_rank": 43.07,
+      "std_rank": 4.971138926063345,
+      "min_rank": 28,
+      "max_rank": 52,
       "rank_1_count": 0,
       "top_3_count": 0,
       "n_boot": 100
     },
     {
       "feature": "city_zone_suburbs_north",
-      "mean_rank": 40.76,
-      "std_rank": 4.378828771959622,
-      "min_rank": 27,
-      "max_rank": 48,
+      "mean_rank": 43.6,
+      "std_rank": 5.222329678670935,
+      "min_rank": 28,
+      "max_rank": 53,
+      "rank_1_count": 0,
+      "top_3_count": 0,
+      "n_boot": 100
+    },
+    {
+      "feature": "cuisine_chinese",
+      "mean_rank": 44.3,
+      "std_rank": 6.019329134739454,
+      "min_rank": 28,
+      "max_rank": 52,
+      "rank_1_count": 0,
+      "top_3_count": 0,
+      "n_boot": 100
+    },
+    {
+      "feature": "is_lunch_peak",
+      "mean_rank": 45.41,
+      "std_rank": 6.245960310634403,
+      "min_rank": 31,
+      "max_rank": 57,
+      "rank_1_count": 0,
+      "top_3_count": 0,
+      "n_boot": 100
+    },
+    {
+      "feature": "is_rain_prob",
+      "mean_rank": 46.11,
+      "std_rank": 4.809281850670838,
+      "min_rank": 33,
+      "max_rank": 57,
+      "rank_1_count": 0,
+      "top_3_count": 0,
+      "n_boot": 100
+    },
+    {
+      "feature": "cuisine_burgers",
+      "mean_rank": 46.18,
+      "std_rank": 5.3340529817504825,
+      "min_rank": 33,
+      "max_rank": 53,
       "rank_1_count": 0,
       "top_3_count": 0,
       "n_boot": 100
     },
     {
       "feature": "cuisine_mexican",
-      "mean_rank": 40.79,
-      "std_rank": 4.615071926729733,
-      "min_rank": 28,
-      "max_rank": 48,
-      "rank_1_count": 0,
-      "top_3_count": 0,
-      "n_boot": 100
-    },
-    {
-      "feature": "is_dinner_peak",
-      "mean_rank": 40.99,
-      "std_rank": 6.497077820221965,
-      "min_rank": 17,
-      "max_rank": 48,
-      "rank_1_count": 0,
-      "top_3_count": 0,
-      "n_boot": 100
-    },
-    {
-      "feature": "weather_rain",
-      "mean_rank": 42.98,
-      "std_rank": 4.408394196750036,
+      "mean_rank": 46.53,
+      "std_rank": 4.207869011288447,
       "min_rank": 29,
-      "max_rank": 48,
+      "max_rank": 52,
       "rank_1_count": 0,
       "top_3_count": 0,
       "n_boot": 100
     },
     {
       "feature": "courier_trips_is_missing",
-      "mean_rank": 44.72,
-      "std_rank": 3.0220736743053256,
-      "min_rank": 36,
-      "max_rank": 49,
+      "mean_rank": 49.88,
+      "std_rank": 3.7558842722675396,
+      "min_rank": 37,
+      "max_rank": 56,
+      "rank_1_count": 0,
+      "top_3_count": 0,
+      "n_boot": 100
+    },
+    {
+      "feature": "is_dinner_peak",
+      "mean_rank": 49.97,
+      "std_rank": 4.459594129287979,
+      "min_rank": 27,
+      "max_rank": 57,
       "rank_1_count": 0,
       "top_3_count": 0,
       "n_boot": 100
     },
     {
       "feature": "weather_is_missing",
-      "mean_rank": 45.73,
-      "std_rank": 2.718641223297054,
-      "min_rank": 34,
-      "max_rank": 49,
+      "mean_rank": 52.36,
+      "std_rank": 3.3650611233135668,
+      "min_rank": 41,
+      "max_rank": 57,
       "rank_1_count": 0,
       "top_3_count": 0,
       "n_boot": 100
     },
     {
       "feature": "weather_missing",
-      "mean_rank": 48.95,
-      "std_rank": 0.2611164839335467,
-      "min_rank": 47,
-      "max_rank": 49,
+      "mean_rank": 54.33,
+      "std_rank": 1.1375589672805555,
+      "min_rank": 52,
+      "max_rank": 57,
+      "rank_1_count": 0,
+      "top_3_count": 0,
+      "n_boot": 100
+    },
+    {
+      "feature": "weather_rain",
+      "mean_rank": 54.78,
+      "std_rank": 1.4878633585572882,
+      "min_rank": 52,
+      "max_rank": 57,
+      "rank_1_count": 0,
+      "top_3_count": 0,
+      "n_boot": 100
+    },
+    {
+      "feature": "weather_heavy_rain",
+      "mean_rank": 55.1,
+      "std_rank": 1.1415035273840828,
+      "min_rank": 52,
+      "max_rank": 57,
+      "rank_1_count": 0,
+      "top_3_count": 0,
+      "n_boot": 100
+    },
+    {
+      "feature": "log_courier_trips",
+      "mean_rank": 55.89,
+      "std_rank": 1.1882845627290637,
+      "min_rank": 52,
+      "max_rank": 57,
       "rank_1_count": 0,
       "top_3_count": 0,
       "n_boot": 100
     }
   ],
   "shap_explainability": {
-    "shap_base_value": 31.607453237692,
+    "shap_base_value": 31.532384418059102,
     "global_shap_summary": [
       {
         "feature": "travel_time_prior",
-        "mean_abs_shap": 4.859542124382897,
-        "ci95_low": 4.651817878840692,
-        "ci95_high": 5.047637909032337,
+        "mean_abs_shap": 3.3801961788621964,
+        "ci95_low": 3.2491314602823227,
+        "ci95_high": 3.504074163211316,
         "excludes_zero": true
       },
       {
         "feature": "restaurant_avg_prep_minutes",
-        "mean_abs_shap": 3.6306568168018702,
-        "ci95_low": 3.4887359601533503,
-        "ci95_high": 3.749558089813384,
+        "mean_abs_shap": 2.6148240246112096,
+        "ci95_low": 2.5121607631845664,
+        "ci95_high": 2.701516412643638,
+        "excludes_zero": true
+      },
+      {
+        "feature": "prep_x_peak",
+        "mean_abs_shap": 1.8609561866009845,
+        "ci95_low": 1.8124440348622461,
+        "ci95_high": 1.904699729978648,
+        "excludes_zero": true
+      },
+      {
+        "feature": "travel_time_prior_zv",
+        "mean_abs_shap": 1.4757658531876436,
+        "ci95_low": 1.4055613710011443,
+        "ci95_high": 1.542332083134755,
         "excludes_zero": true
       },
       {
         "feature": "prep_x_items",
-        "mean_abs_shap": 0.8433810127851243,
-        "ci95_low": 0.7991948976221647,
-        "ci95_high": 0.886863177063913,
-        "excludes_zero": true
-      },
-      {
-        "feature": "hour_cos",
-        "mean_abs_shap": 0.8036143764590273,
-        "ci95_low": 0.7769762045017372,
-        "ci95_high": 0.8324450282213566,
-        "excludes_zero": true
-      },
-      {
-        "feature": "distance_x_bad_weather",
-        "mean_abs_shap": 0.3905709874988418,
-        "ci95_low": 0.3698543473762348,
-        "ci95_high": 0.4085696471961238,
-        "excludes_zero": true
-      },
-      {
-        "feature": "dow_sin",
-        "mean_abs_shap": 0.3783000139632973,
-        "ci95_low": 0.36581915017209454,
-        "ci95_high": 0.3896840074410751,
-        "excludes_zero": true
-      },
-      {
-        "feature": "is_bad_weather",
-        "mean_abs_shap": 0.3341548930233885,
-        "ci95_low": 0.31659266946757303,
-        "ci95_high": 0.3504901863508059,
-        "excludes_zero": true
-      },
-      {
-        "feature": "courier_trips_completed",
-        "mean_abs_shap": 0.33351571070423297,
-        "ci95_low": 0.31488087400240894,
-        "ci95_high": 0.351954844885844,
-        "excludes_zero": true
-      },
-      {
-        "feature": "hour_sin_2",
-        "mean_abs_shap": 0.32875413308431994,
-        "ci95_low": 0.3109241885048976,
-        "ci95_high": 0.3444870558719058,
+        "mean_abs_shap": 0.7360939412692709,
+        "ci95_low": 0.698177047274062,
+        "ci95_high": 0.7732139213760444,
         "excludes_zero": true
       },
       {
         "feature": "load_per_item",
-        "mean_abs_shap": 0.26149571046129355,
-        "ci95_low": 0.25192701295735404,
-        "ci95_high": 0.27178687942868385,
+        "mean_abs_shap": 0.40299236770606595,
+        "ci95_low": 0.38749252386804584,
+        "ci95_high": 0.4206306578927618,
         "excludes_zero": true
       },
       {
-        "feature": "hour_sin",
-        "mean_abs_shap": 0.24122896471315355,
-        "ci95_low": 0.22486840773927805,
-        "ci95_high": 0.25912381921672123,
+        "feature": "distance_x_bad_weather",
+        "mean_abs_shap": 0.3779264832326769,
+        "ci95_low": 0.35632762773299953,
+        "ci95_high": 0.3955686959896691,
         "excludes_zero": true
       },
       {
-        "feature": "weather_heavy_rain",
-        "mean_abs_shap": 0.21486826144388282,
-        "ci95_low": 0.19012491936715772,
-        "ci95_high": 0.23999971194731387,
+        "feature": "dow_sin",
+        "mean_abs_shap": 0.316162074200267,
+        "ci95_low": 0.3051112464093381,
+        "ci95_high": 0.32654180850586284,
         "excludes_zero": true
       },
       {
-        "feature": "prep_x_dinner_peak",
-        "mean_abs_shap": 0.1927763628928636,
-        "ci95_low": 0.1824037549248362,
-        "ci95_high": 0.203638374572487,
+        "feature": "courier_trips_completed",
+        "mean_abs_shap": 0.29555622284720495,
+        "ci95_low": 0.2828872187685056,
+        "ci95_high": 0.30760864995652926,
         "excludes_zero": true
       },
       {
-        "feature": "distance_km",
-        "mean_abs_shap": 0.18519640438185342,
-        "ci95_low": 0.16937655437257085,
-        "ci95_high": 0.19781518725034372,
+        "feature": "is_bad_weather",
+        "mean_abs_shap": 0.2673980311033406,
+        "ci95_low": 0.2524762677088158,
+        "ci95_high": 0.28032706659024753,
+        "excludes_zero": true
+      },
+      {
+        "feature": "dist_x_heavy_rain",
+        "mean_abs_shap": 0.22116028777181027,
+        "ci95_low": 0.1981223429941095,
+        "ci95_high": 0.2450083818878182,
         "excludes_zero": true
       },
       {
         "feature": "courier_vehicle_bike",
-        "mean_abs_shap": 0.17715068876846277,
-        "ci95_low": 0.16997083668807866,
-        "ci95_high": 0.18290199921703507,
+        "mean_abs_shap": 0.14499480846558693,
+        "ci95_low": 0.1393682169871999,
+        "ci95_high": 0.15034129072067703,
         "excludes_zero": true
       },
       {
-        "feature": "log_courier_trips",
-        "mean_abs_shap": 0.1422248705606123,
-        "ci95_low": 0.1382542373809217,
-        "ci95_high": 0.14607070725556434,
-        "excludes_zero": true
-      },
-      {
-        "feature": "subtotal_per_item",
-        "mean_abs_shap": 0.1139247326717034,
-        "ci95_low": 0.10688851737064177,
-        "ci95_high": 0.12177259671356494,
-        "excludes_zero": true
-      },
-      {
-        "feature": "city_zone_downtown",
-        "mean_abs_shap": 0.10356334794988771,
-        "ci95_low": 0.09933553079007257,
-        "ci95_high": 0.10799290434615669,
-        "excludes_zero": true
-      },
-      {
-        "feature": "prep_ratio",
-        "mean_abs_shap": 0.10280208159908834,
-        "ci95_low": 0.09845825181020551,
-        "ci95_high": 0.10756187201717719,
-        "excludes_zero": true
-      },
-      {
-        "feature": "items_x_log_trips",
-        "mean_abs_shap": 0.1018699724296989,
-        "ci95_low": 0.09694526019766952,
-        "ci95_high": 0.10709973779409948,
+        "feature": "distance_km",
+        "mean_abs_shap": 0.1449532449908924,
+        "ci95_low": 0.13118804715568738,
+        "ci95_high": 0.15751145319631196,
         "excludes_zero": true
       },
       {
         "feature": "order_subtotal",
-        "mean_abs_shap": 0.07145490621661184,
-        "ci95_low": 0.06739399572985116,
-        "ci95_high": 0.07605514527296428,
+        "mean_abs_shap": 0.06544268181167248,
+        "ci95_low": 0.062200667331705095,
+        "ci95_high": 0.06884512133382534,
         "excludes_zero": true
       },
       {
-        "feature": "hour_cos_2",
-        "mean_abs_shap": 0.07087957028019037,
-        "ci95_low": 0.0672617385295921,
-        "ci95_high": 0.07501292805031036,
+        "feature": "subtotal_per_item",
+        "mean_abs_shap": 0.05815458667333816,
+        "ci95_low": 0.0546518583392134,
+        "ci95_high": 0.06176256632239789,
         "excludes_zero": true
       },
       {
-        "feature": "courier_vehicle_scooter",
-        "mean_abs_shap": 0.055274742946131744,
-        "ci95_low": 0.053419872913963974,
-        "ci95_high": 0.05727534129224264,
+        "feature": "is_peak",
+        "mean_abs_shap": 0.05744718363981263,
+        "ci95_low": 0.05590566082061369,
+        "ci95_high": 0.05880364798659335,
         "excludes_zero": true
       },
       {
-        "feature": "dow_cos",
-        "mean_abs_shap": 0.051127332964453834,
-        "ci95_low": 0.04887007668728144,
-        "ci95_high": 0.05371063973678598,
+        "feature": "items_x_log_trips",
+        "mean_abs_shap": 0.056054208766593915,
+        "ci95_low": 0.05230880851105129,
+        "ci95_high": 0.06019503398167205,
         "excludes_zero": true
       },
       {
-        "feature": "courier_vehicle_car",
-        "mean_abs_shap": 0.034224606725532916,
-        "ci95_low": 0.03196974928087684,
-        "ci95_high": 0.036657310590613,
+        "feature": "hour_sin_2",
+        "mean_abs_shap": 0.051560236863358234,
+        "ci95_low": 0.0474525901556652,
+        "ci95_high": 0.055589382132452736,
         "excludes_zero": true
       },
       {
-        "feature": "month_sin",
-        "mean_abs_shap": 0.03016177876330564,
-        "ci95_low": 0.028910035918629146,
-        "ci95_high": 0.03155155750939945,
+        "feature": "prep_ratio",
+        "mean_abs_shap": 0.04933435102774303,
+        "ci95_low": 0.04663488515544286,
+        "ci95_high": 0.051837703901586665,
         "excludes_zero": true
       },
       {
-        "feature": "month_cos",
-        "mean_abs_shap": 0.02309241358407738,
-        "ci95_low": 0.022219715983562562,
-        "ci95_high": 0.024087934592162324,
+        "feature": "hour_sin",
+        "mean_abs_shap": 0.046399692602863335,
+        "ci95_low": 0.04247491921296912,
+        "ci95_high": 0.05034734784025104,
         "excludes_zero": true
       },
       {
-        "feature": "is_lunch_peak",
-        "mean_abs_shap": 0.02286669653257193,
-        "ci95_low": 0.0201990190910184,
-        "ci95_high": 0.025654276066127683,
-        "excludes_zero": true
-      },
-      {
-        "feature": "city_zone_uptown",
-        "mean_abs_shap": 0.021874998975399924,
-        "ci95_low": 0.020247335606286675,
-        "ci95_high": 0.023477766815340684,
-        "excludes_zero": true
-      },
-      {
-        "feature": "weather_clear",
-        "mean_abs_shap": 0.02160896585906203,
-        "ci95_low": 0.019898976929974402,
-        "ci95_high": 0.023494146837469195,
-        "excludes_zero": true
-      },
-      {
-        "feature": "cuisine_burgers",
-        "mean_abs_shap": 0.01953648238683165,
-        "ci95_low": 0.01741139055965012,
-        "ci95_high": 0.02189816049865417,
-        "excludes_zero": true
-      },
-      {
-        "feature": "cuisine_pizza",
-        "mean_abs_shap": 0.01940960923303108,
-        "ci95_low": 0.017978592804063227,
-        "ci95_high": 0.020717425663907708,
-        "excludes_zero": true
-      },
-      {
-        "feature": "items_count",
-        "mean_abs_shap": 0.019070174855463695,
-        "ci95_low": 0.016810371596098952,
-        "ci95_high": 0.021698202306727442,
-        "excludes_zero": true
-      },
-      {
-        "feature": "city_zone_midtown",
-        "mean_abs_shap": 0.012506534967229857,
-        "ci95_low": 0.011742296324702698,
-        "ci95_high": 0.013248883500676632,
-        "excludes_zero": true
-      },
-      {
-        "feature": "cuisine_indian",
-        "mean_abs_shap": 0.010848451854440515,
-        "ci95_low": 0.010184390221087991,
-        "ci95_high": 0.01164375597557413,
-        "excludes_zero": true
-      },
-      {
-        "feature": "cuisine_sushi",
-        "mean_abs_shap": 0.010377775945988078,
-        "ci95_low": 0.009521582484288423,
-        "ci95_high": 0.011446567268802048,
-        "excludes_zero": true
-      },
-      {
-        "feature": "is_weekend",
-        "mean_abs_shap": 0.008762629373701142,
-        "ci95_low": 0.008153443974488675,
-        "ci95_high": 0.009477150014533045,
-        "excludes_zero": true
-      },
-      {
-        "feature": "weather_cloudy",
-        "mean_abs_shap": 0.008277579679617333,
-        "ci95_low": 0.007725140858152643,
-        "ci95_high": 0.008907047292896344,
-        "excludes_zero": true
-      },
-      {
-        "feature": "is_dinner_peak",
-        "mean_abs_shap": 0.00695993090932128,
-        "ci95_low": 0.0062692820738061966,
-        "ci95_high": 0.007595015060724657,
-        "excludes_zero": true
-      },
-      {
-        "feature": "cuisine_thai",
-        "mean_abs_shap": 0.0059954158226560444,
-        "ci95_low": 0.005530402972061252,
-        "ci95_high": 0.006476735622363786,
-        "excludes_zero": true
-      },
-      {
-        "feature": "cuisine_mexican",
-        "mean_abs_shap": 0.005803297595429258,
-        "ci95_low": 0.004638495577642076,
-        "ci95_high": 0.006923562154680852,
-        "excludes_zero": true
-      },
-      {
-        "feature": "weather_rain",
-        "mean_abs_shap": 0.0056188202626067975,
-        "ci95_low": 0.00515915664999456,
-        "ci95_high": 0.006142770801114942,
+        "feature": "hour_cos",
+        "mean_abs_shap": 0.035386985926984485,
+        "ci95_low": 0.03313179753246487,
+        "ci95_high": 0.03794029307145808,
         "excludes_zero": true
       },
       {
         "feature": "city_zone_suburbs_south",
-        "mean_abs_shap": 0.005238707555682651,
-        "ci95_low": 0.004670882365424739,
-        "ci95_high": 0.005836679916809487,
+        "mean_abs_shap": 0.03474147297091232,
+        "ci95_low": 0.03258264384154998,
+        "ci95_high": 0.03691821498945417,
         "excludes_zero": true
       },
       {
-        "feature": "cuisine_chinese",
-        "mean_abs_shap": 0.00445757641630389,
-        "ci95_low": 0.003997155841051273,
-        "ci95_high": 0.004893419973330102,
+        "feature": "prep_x_dinner_peak",
+        "mean_abs_shap": 0.034500011490368236,
+        "ci95_low": 0.03179609900166455,
+        "ci95_high": 0.03753907260315769,
         "excludes_zero": true
       },
       {
-        "feature": "city_zone_suburbs_north",
-        "mean_abs_shap": 0.003448052021719415,
-        "ci95_low": 0.003053796464904712,
-        "ci95_high": 0.003823309329372751,
+        "feature": "peak_x_downtown",
+        "mean_abs_shap": 0.03298372609965587,
+        "ci95_low": 0.030866562540755326,
+        "ci95_high": 0.035736637982646334,
+        "excludes_zero": true
+      },
+      {
+        "feature": "dow_cos",
+        "mean_abs_shap": 0.032100087559004585,
+        "ci95_low": 0.030675528576884166,
+        "ci95_high": 0.03359435874106165,
+        "excludes_zero": true
+      },
+      {
+        "feature": "items_count",
+        "mean_abs_shap": 0.028999052224124546,
+        "ci95_low": 0.025886232601119774,
+        "ci95_high": 0.033001294306969416,
+        "excludes_zero": true
+      },
+      {
+        "feature": "month_sin",
+        "mean_abs_shap": 0.026963259548846968,
+        "ci95_low": 0.02574528148124867,
+        "ci95_high": 0.028214587027884788,
+        "excludes_zero": true
+      },
+      {
+        "feature": "courier_vehicle_scooter",
+        "mean_abs_shap": 0.026765583776789986,
+        "ci95_low": 0.025745661798009887,
+        "ci95_high": 0.02774041791269569,
+        "excludes_zero": true
+      },
+      {
+        "feature": "courier_vehicle_car",
+        "mean_abs_shap": 0.021568693668479803,
+        "ci95_low": 0.01984910672903839,
+        "ci95_high": 0.02366707842100262,
+        "excludes_zero": true
+      },
+      {
+        "feature": "hour_cos_2",
+        "mean_abs_shap": 0.021490788253866775,
+        "ci95_low": 0.0187389846539841,
+        "ci95_high": 0.02447531854280958,
+        "excludes_zero": true
+      },
+      {
+        "feature": "dist_x_rain",
+        "mean_abs_shap": 0.020881503445246537,
+        "ci95_low": 0.019013144325469754,
+        "ci95_high": 0.02312680167006192,
+        "excludes_zero": true
+      },
+      {
+        "feature": "month_cos",
+        "mean_abs_shap": 0.018355081587138104,
+        "ci95_low": 0.017785114968468275,
+        "ci95_high": 0.018934047281766304,
+        "excludes_zero": true
+      },
+      {
+        "feature": "city_zone_midtown",
+        "mean_abs_shap": 0.015614293286846569,
+        "ci95_low": 0.014690516547239482,
+        "ci95_high": 0.016537101786767247,
+        "excludes_zero": true
+      },
+      {
+        "feature": "city_zone_downtown",
+        "mean_abs_shap": 0.015560736159457354,
+        "ci95_low": 0.014867044962575383,
+        "ci95_high": 0.016257112997715744,
+        "excludes_zero": true
+      },
+      {
+        "feature": "is_heavy_rain_prob",
+        "mean_abs_shap": 0.014459143717381908,
+        "ci95_low": 0.012216612650752606,
+        "ci95_high": 0.01704776278469168,
+        "excludes_zero": true
+      },
+      {
+        "feature": "is_weekend",
+        "mean_abs_shap": 0.014405421737478982,
+        "ci95_low": 0.013687812105998724,
+        "ci95_high": 0.015085021598001399,
+        "excludes_zero": true
+      },
+      {
+        "feature": "weather_clear",
+        "mean_abs_shap": 0.014060710739961145,
+        "ci95_low": 0.013462466891395289,
+        "ci95_high": 0.014657120621643885,
+        "excludes_zero": true
+      },
+      {
+        "feature": "city_zone_uptown",
+        "mean_abs_shap": 0.00832442644998374,
+        "ci95_low": 0.0075354396837198105,
+        "ci95_high": 0.009019732270777996,
+        "excludes_zero": true
+      },
+      {
+        "feature": "weather_cloudy",
+        "mean_abs_shap": 0.007853527900570593,
+        "ci95_low": 0.00731845080820718,
+        "ci95_high": 0.008410171557507415,
+        "excludes_zero": true
+      },
+      {
+        "feature": "cuisine_thai",
+        "mean_abs_shap": 0.007822780918983856,
+        "ci95_low": 0.0073785180842215695,
+        "ci95_high": 0.00832933864623609,
         "excludes_zero": true
       },
       {
         "feature": "cuisine_salads",
-        "mean_abs_shap": 0.002621840078447288,
-        "ci95_low": 0.002408923876419274,
-        "ci95_high": 0.002855129423803538,
+        "mean_abs_shap": 0.006053136982538578,
+        "ci95_low": 0.005533528123925449,
+        "ci95_high": 0.006627967707985165,
         "excludes_zero": true
       },
       {
-        "feature": "courier_trips_is_missing",
-        "mean_abs_shap": 0.0016367923358203264,
-        "ci95_low": 0.0013638430794067665,
-        "ci95_high": 0.001937098585524186,
+        "feature": "cuisine_burgers",
+        "mean_abs_shap": 0.005761353675312545,
+        "ci95_low": 0.0050286627627453805,
+        "ci95_high": 0.006562253201621329,
+        "excludes_zero": true
+      },
+      {
+        "feature": "cuisine_indian",
+        "mean_abs_shap": 0.004606995667994375,
+        "ci95_low": 0.004148838703464196,
+        "ci95_high": 0.005044082142955702,
+        "excludes_zero": true
+      },
+      {
+        "feature": "cuisine_pizza",
+        "mean_abs_shap": 0.003283115408361221,
+        "ci95_low": 0.003005453585976163,
+        "ci95_high": 0.0036197453215046816,
+        "excludes_zero": true
+      },
+      {
+        "feature": "is_rain_prob",
+        "mean_abs_shap": 0.00284677748862548,
+        "ci95_low": 0.0024356884799279755,
+        "ci95_high": 0.003336734757409361,
+        "excludes_zero": true
+      },
+      {
+        "feature": "cuisine_sushi",
+        "mean_abs_shap": 0.0027797446087946295,
+        "ci95_low": 0.0024337753631676466,
+        "ci95_high": 0.003112916889058505,
+        "excludes_zero": true
+      },
+      {
+        "feature": "city_zone_suburbs_north",
+        "mean_abs_shap": 0.0024307605155402417,
+        "ci95_low": 0.002178414969084436,
+        "ci95_high": 0.0027147961294843484,
+        "excludes_zero": true
+      },
+      {
+        "feature": "cuisine_chinese",
+        "mean_abs_shap": 0.0014433261974359734,
+        "ci95_low": 0.0013175998535801838,
+        "ci95_high": 0.001576549484413333,
+        "excludes_zero": true
+      },
+      {
+        "feature": "is_lunch_peak",
+        "mean_abs_shap": 0.0012638335615994067,
+        "ci95_low": 0.001130495331757299,
+        "ci95_high": 0.0014224101385645976,
+        "excludes_zero": true
+      },
+      {
+        "feature": "cuisine_mexican",
+        "mean_abs_shap": 0.0009029155956865422,
+        "ci95_low": 0.0007929196118100373,
+        "ci95_high": 0.0010119733789093167,
+        "excludes_zero": true
+      },
+      {
+        "feature": "is_dinner_peak",
+        "mean_abs_shap": 6.275200880666374e-05,
+        "ci95_low": 5.0265078135242966e-05,
+        "ci95_high": 7.836107118977775e-05,
         "excludes_zero": true
       },
       {
         "feature": "weather_is_missing",
-        "mean_abs_shap": 0.0011270265454851622,
-        "ci95_low": 0.0008792370074165658,
-        "ci95_high": 0.0014259206046942352,
-        "excludes_zero": true
+        "mean_abs_shap": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "excludes_zero": false
+      },
+      {
+        "feature": "log_courier_trips",
+        "mean_abs_shap": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "excludes_zero": false
+      },
+      {
+        "feature": "courier_trips_is_missing",
+        "mean_abs_shap": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "excludes_zero": false
+      },
+      {
+        "feature": "weather_heavy_rain",
+        "mean_abs_shap": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "excludes_zero": false
       },
       {
         "feature": "weather_missing",
+        "mean_abs_shap": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "excludes_zero": false
+      },
+      {
+        "feature": "weather_rain",
         "mean_abs_shap": 0.0,
         "ci95_low": 0.0,
         "ci95_high": 0.0,
@@ -1522,67 +2879,67 @@
     ],
     "top_shap_interactions": [
       {
+        "feature_1": "travel_time_prior",
+        "feature_2": "travel_time_prior_zv",
+        "mean_abs_interaction": 0.6449071694933726
+      },
+      {
+        "feature_1": "restaurant_avg_prep_minutes",
+        "feature_2": "prep_x_peak",
+        "mean_abs_interaction": 0.6007567344250462
+      },
+      {
         "feature_1": "restaurant_avg_prep_minutes",
         "feature_2": "travel_time_prior",
-        "mean_abs_interaction": 0.3768694928455747
+        "mean_abs_interaction": 0.44344236016157856
+      },
+      {
+        "feature_1": "travel_time_prior",
+        "feature_2": "prep_x_peak",
+        "mean_abs_interaction": 0.41765771110307676
+      },
+      {
+        "feature_1": "restaurant_avg_prep_minutes",
+        "feature_2": "travel_time_prior_zv",
+        "mean_abs_interaction": 0.2768414706383349
+      },
+      {
+        "feature_1": "travel_time_prior_zv",
+        "feature_2": "prep_x_peak",
+        "mean_abs_interaction": 0.20659714772685092
       },
       {
         "feature_1": "travel_time_prior",
         "feature_2": "is_bad_weather",
-        "mean_abs_interaction": 0.28276430310457124
-      },
-      {
-        "feature_1": "hour_cos",
-        "feature_2": "hour_sin_2",
-        "mean_abs_interaction": 0.24470521734776418
+        "mean_abs_interaction": 0.18408509386051494
       },
       {
         "feature_1": "restaurant_avg_prep_minutes",
         "feature_2": "prep_x_items",
-        "mean_abs_interaction": 0.2388206321725203
+        "mean_abs_interaction": 0.14940251733373727
       },
       {
         "feature_1": "travel_time_prior",
         "feature_2": "prep_x_items",
-        "mean_abs_interaction": 0.20305139577153927
+        "mean_abs_interaction": 0.13531379871852034
       },
       {
-        "feature_1": "distance_km",
-        "feature_2": "travel_time_prior",
-        "mean_abs_interaction": 0.1772049965519513
-      },
-      {
-        "feature_1": "restaurant_avg_prep_minutes",
-        "feature_2": "dow_sin",
-        "mean_abs_interaction": 0.16098060721085117
-      },
-      {
-        "feature_1": "hour_cos",
-        "feature_2": "travel_time_prior",
-        "mean_abs_interaction": 0.1381721551645723
-      },
-      {
-        "feature_1": "restaurant_avg_prep_minutes",
-        "feature_2": "hour_cos",
-        "mean_abs_interaction": 0.13780189344421476
-      },
-      {
-        "feature_1": "hour_sin",
-        "feature_2": "hour_cos",
-        "mean_abs_interaction": 0.13528369354625938
-      },
-      {
-        "feature_1": "travel_time_prior",
+        "feature_1": "prep_x_peak",
         "feature_2": "load_per_item",
-        "mean_abs_interaction": 0.11868306224779931
+        "mean_abs_interaction": 0.1334528512011926
       },
       {
-        "feature_1": "restaurant_avg_prep_minutes",
-        "feature_2": "distance_km",
-        "mean_abs_interaction": 0.1181448457336523
+        "feature_1": "prep_x_items",
+        "feature_2": "prep_x_peak",
+        "mean_abs_interaction": 0.11100679588499363
+      },
+      {
+        "feature_1": "prep_x_peak",
+        "feature_2": "distance_x_bad_weather",
+        "mean_abs_interaction": 0.10828639834226708
       }
     ],
-    "distance_bad_weather_shap_interaction": 0.007064392284257943,
+    "distance_bad_weather_shap_interaction": 0.0038503540647037916,
     "top10_error_taxonomy_counts": {
       "missing_feature": 5,
       "irreducible_noise": 4,
@@ -1591,95 +2948,95 @@
     "top10_errors": [
       {
         "rank": 1,
-        "order_id": 707105,
-        "restaurant_id": 121,
-        "actual_minutes": 137.0,
-        "predicted_minutes": 29.31386360986936,
-        "residual_actual_minus_pred": 107.68613639013064,
-        "abs_error": 107.68613639013064,
-        "pi80_low_cqr": 25.39811471998924,
-        "pi80_high_cqr": 34.126886541145986,
-        "distance_km": 3.5,
-        "restaurant_avg_prep_minutes": 13.9,
-        "items_count": 4,
-        "courier_vehicle": "car",
-        "weather": "cloudy",
-        "city_zone": "suburbs_north",
-        "restaurant_train_mean_resid": 0.13984704694574732,
-        "error_category": "missing_feature",
-        "taxonomy_reason": "Severe positive delay spike despite normal distance/prep/weather features, pointing to unobserved restaurant-day kitchen backup or courier dispatch delay.",
-        "top_shap_contributors": [
-          {
-            "feature": "travel_time_prior",
-            "shap_value": -2.582585462142421,
-            "feature_value": -0.3500071069023102
-          },
-          {
-            "feature": "hour_cos",
-            "shap_value": 0.971855789659733,
-            "feature_value": -1.2185366642392028
-          },
-          {
-            "feature": "prep_x_items",
-            "shap_value": 0.7122966740168974,
-            "feature_value": 0.6331042555382024
-          },
-          {
-            "feature": "restaurant_avg_prep_minutes",
-            "shap_value": -0.4365885849816773,
-            "feature_value": 0.021646340362514446
-          },
-          {
-            "feature": "dow_sin",
-            "shap_value": -0.3339463556027565,
-            "feature_value": 0.627193932639359
-          }
-        ]
-      },
-      {
-        "rank": 2,
         "order_id": 706774,
         "restaurant_id": 46,
         "actual_minutes": 135.0,
-        "predicted_minutes": 27.89879308711775,
-        "residual_actual_minus_pred": 107.10120691288225,
-        "abs_error": 107.10120691288225,
-        "pi80_low_cqr": 23.842301780649688,
-        "pi80_high_cqr": 32.85341546755912,
+        "predicted_minutes": 27.083656093395394,
+        "residual_actual_minus_pred": 107.91634390660461,
+        "abs_error": 107.91634390660461,
+        "pi80_low_cqr": 25.13672481059991,
+        "pi80_high_cqr": 34.075236033838394,
         "distance_km": 1.2,
         "restaurant_avg_prep_minutes": 19.4,
         "items_count": 3,
         "courier_vehicle": "car",
         "weather": "rain",
         "city_zone": "downtown",
-        "restaurant_train_mean_resid": -0.15415389655456124,
+        "restaurant_train_mean_resid": 0.11416940392252817,
         "error_category": "missing_feature",
         "taxonomy_reason": "Severe positive delay spike despite normal distance/prep/weather features, pointing to unobserved restaurant-day kitchen backup or courier dispatch delay.",
         "top_shap_contributors": [
           {
             "feature": "travel_time_prior",
-            "shap_value": -7.702770349171355,
-            "feature_value": -1.246119348540577
+            "shap_value": -5.671916547599347,
+            "feature_value": -1.2397791637134503
           },
           {
             "feature": "restaurant_avg_prep_minutes",
-            "shap_value": 4.744165169862567,
-            "feature_value": 1.3754673701517421
+            "shap_value": 4.190297433184493,
+            "feature_value": 1.3781119496475303
           },
           {
-            "feature": "hour_cos",
-            "shap_value": -2.4719808230092375,
-            "feature_value": 1.4741712148328592
+            "feature": "prep_x_peak",
+            "shap_value": -2.256857373542801,
+            "feature_value": -1.2305845797713924
+          },
+          {
+            "feature": "travel_time_prior_zv",
+            "shap_value": -1.8336922197998782,
+            "feature_value": -1.1478260310632202
           },
           {
             "feature": "prep_x_items",
-            "shap_value": 0.47875035285167494,
-            "feature_value": 0.7310981017374453
+            "shap_value": 0.544214142020165,
+            "feature_value": 0.7352575392568923
+          }
+        ]
+      },
+      {
+        "rank": 2,
+        "order_id": 707105,
+        "restaurant_id": 121,
+        "actual_minutes": 137.0,
+        "predicted_minutes": 30.11951778026397,
+        "residual_actual_minus_pred": 106.88048221973602,
+        "abs_error": 106.88048221973602,
+        "pi80_low_cqr": 26.014195484675223,
+        "pi80_high_cqr": 33.74041312760889,
+        "distance_km": 3.5,
+        "restaurant_avg_prep_minutes": 13.9,
+        "items_count": 4,
+        "courier_vehicle": "car",
+        "weather": "cloudy",
+        "city_zone": "suburbs_north",
+        "restaurant_train_mean_resid": -0.002724144785916285,
+        "error_category": "missing_feature",
+        "taxonomy_reason": "Severe positive delay spike despite normal distance/prep/weather features, pointing to unobserved restaurant-day kitchen backup or courier dispatch delay.",
+        "top_shap_contributors": [
+          {
+            "feature": "travel_time_prior",
+            "shap_value": -1.691101079662169,
+            "feature_value": -0.3439674803301164
           },
           {
-            "feature": "is_bad_weather",
-            "shap_value": 0.47032064434336696,
-            "feature_value": 2.1435476376856317
+            "feature": "prep_x_peak",
+            "shap_value": 1.202921799812101,
+            "feature_value": 0.6679783461128029
+          },
+          {
+            "feature": "travel_time_prior_zv",
+            "shap_value": -0.9353662591838792,
+            "feature_value": -0.69460402574174
+          },
+          {
+            "feature": "load_per_item",
+            "shap_value": 0.5786594581669698,
+            "feature_value": 0.38176798928475864
+          },
+          {
+            "feature": "prep_x_items",
+            "shap_value": 0.36795851184372025,
+            "feature_value": 0.6371280365026101
           }
         ]
       },
@@ -1688,45 +3045,45 @@
         "order_id": 708002,
         "restaurant_id": 15,
         "actual_minutes": 136.0,
-        "predicted_minutes": 41.15904557320522,
-        "residual_actual_minus_pred": 94.84095442679478,
-        "abs_error": 94.84095442679478,
-        "pi80_low_cqr": 35.48831322839707,
-        "pi80_high_cqr": 43.79479028179986,
+        "predicted_minutes": 41.01417393513541,
+        "residual_actual_minus_pred": 94.9858260648646,
+        "abs_error": 94.9858260648646,
+        "pi80_low_cqr": 33.25025031248964,
+        "pi80_high_cqr": 41.77352719520957,
         "distance_km": 2.3,
         "restaurant_avg_prep_minutes": 18.1,
         "items_count": 8,
         "courier_vehicle": "scooter",
         "weather": "cloudy",
         "city_zone": "midtown",
-        "restaurant_train_mean_resid": 1.8528887672855352,
+        "restaurant_train_mean_resid": 1.9665135034577852,
         "error_category": "model_limitation",
-        "taxonomy_reason": "Tail-regime order (distance=2.3 km, items=8, weather=cloudy); sparse training support near restaurant_avg_prep_minutes tail.",
+        "taxonomy_reason": "Tail-regime order (distance=2.3 km, items=8, weather=cloudy); sparse training support near prep_x_peak tail.",
         "top_shap_contributors": [
           {
+            "feature": "prep_x_peak",
+            "shap_value": 3.673289129374788,
+            "feature_value": 1.241644841703711
+          },
+          {
             "feature": "restaurant_avg_prep_minutes",
-            "shap_value": 5.5421928986833375,
-            "feature_value": 1.055473308565198
+            "shap_value": 3.542531371055013,
+            "feature_value": 1.0578589305156638
           },
           {
             "feature": "prep_x_items",
-            "shap_value": 4.382826363032122,
-            "feature_value": 3.995046978989157
+            "shap_value": 3.3374890962879307,
+            "feature_value": 4.0037248233033775
           },
           {
             "feature": "travel_time_prior",
-            "shap_value": -2.837521617538695,
-            "feature_value": -0.6265435824077227
+            "shap_value": -1.9574429649642073,
+            "feature_value": -0.6204112048199293
           },
           {
-            "feature": "dow_sin",
-            "shap_value": 0.9251871261373911,
-            "feature_value": -1.375098180600372
-          },
-          {
-            "feature": "prep_x_dinner_peak",
-            "shap_value": 0.55804689868793,
-            "feature_value": 1.8481074781533853
+            "feature": "load_per_item",
+            "shap_value": 1.1609348990613393,
+            "feature_value": 1.7388910685844354
           }
         ]
       },
@@ -1735,45 +3092,45 @@
         "order_id": 708024,
         "restaurant_id": 111,
         "actual_minutes": 97.0,
-        "predicted_minutes": 17.6797349477205,
-        "residual_actual_minus_pred": 79.3202650522795,
-        "abs_error": 79.3202650522795,
-        "pi80_low_cqr": 13.701312740857418,
-        "pi80_high_cqr": 22.180587687087414,
+        "predicted_minutes": 17.946117043724353,
+        "residual_actual_minus_pred": 79.05388295627564,
+        "abs_error": 79.05388295627564,
+        "pi80_low_cqr": 14.136333278835098,
+        "pi80_high_cqr": 23.05853283934147,
         "distance_km": 1.5,
         "restaurant_avg_prep_minutes": 8.5,
         "items_count": 4,
         "courier_vehicle": "car",
         "weather": "clear",
         "city_zone": "downtown",
-        "restaurant_train_mean_resid": -0.38054916591826293,
+        "restaurant_train_mean_resid": -0.7088355937376306,
         "error_category": "missing_feature",
         "taxonomy_reason": "Severe positive delay spike despite normal distance/prep/weather features, pointing to unobserved restaurant-day kitchen backup or courier dispatch delay.",
         "top_shap_contributors": [
           {
             "feature": "travel_time_prior",
-            "shap_value": -6.724652853012909,
-            "feature_value": -1.1292351431094987
+            "shap_value": -4.441502856339418,
+            "feature_value": -1.1229341615330153
           },
           {
             "feature": "restaurant_avg_prep_minutes",
-            "shap_value": -6.063392893844727,
-            "feature_value": -1.3075597616123642
+            "shap_value": -3.9882286881689444,
+            "feature_value": -1.307086441535048
           },
           {
-            "feature": "hour_cos",
-            "shap_value": -1.8169210199245016,
-            "feature_value": 1.4707246897306177
+            "feature": "prep_x_peak",
+            "shap_value": -3.0396515152244987,
+            "feature_value": -1.2305845797713924
+          },
+          {
+            "feature": "travel_time_prior_zv",
+            "shap_value": -1.9439383471315042,
+            "feature_value": -0.8970406001490624
           },
           {
             "feature": "dow_sin",
-            "shap_value": 0.3746578015619963,
-            "feature_value": -1.375098180600372
-          },
-          {
-            "feature": "city_zone_downtown",
-            "shap_value": 0.26981900816592136,
-            "feature_value": 1.0
+            "shap_value": 0.36427655713849816,
+            "feature_value": -1.3766956966387207
           }
         ]
       },
@@ -1782,45 +3139,45 @@
         "order_id": 708012,
         "restaurant_id": 28,
         "actual_minutes": 96.0,
-        "predicted_minutes": 36.64744906220027,
-        "residual_actual_minus_pred": 59.35255093779973,
-        "abs_error": 59.35255093779973,
-        "pi80_low_cqr": 30.933679989580313,
-        "pi80_high_cqr": 40.55461034477669,
+        "predicted_minutes": 34.992304723295824,
+        "residual_actual_minus_pred": 61.007695276704176,
+        "abs_error": 61.007695276704176,
+        "pi80_low_cqr": 31.241949624596145,
+        "pi80_high_cqr": 39.9250493394528,
         "distance_km": 1.6,
         "restaurant_avg_prep_minutes": 19.5,
         "items_count": 2,
         "courier_vehicle": "scooter",
         "weather": "clear",
         "city_zone": "downtown",
-        "restaurant_train_mean_resid": -0.07807344265994354,
+        "restaurant_train_mean_resid": -0.32260778428796777,
         "error_category": "missing_feature",
         "taxonomy_reason": "Severe positive delay spike despite normal distance/prep/weather features, pointing to unobserved restaurant-day kitchen backup or courier dispatch delay.",
         "top_shap_contributors": [
           {
-            "feature": "restaurant_avg_prep_minutes",
-            "shap_value": 6.013445752317714,
-            "feature_value": 1.400082297966092
-          },
-          {
             "feature": "travel_time_prior",
-            "shap_value": -5.581295968617152,
-            "feature_value": -0.9574039352338172
+            "shap_value": -3.9919766652405353,
+            "feature_value": -0.951160586268052
           },
           {
-            "feature": "courier_trips_completed",
-            "shap_value": 1.1727580461136364,
-            "feature_value": -0.4582504725966855
+            "feature": "prep_x_peak",
+            "shap_value": 3.878504905654099,
+            "feature_value": 1.4328670069006801
           },
           {
-            "feature": "dow_sin",
-            "shap_value": 1.0421254689856434,
-            "feature_value": -1.375098180600372
+            "feature": "restaurant_avg_prep_minutes",
+            "shap_value": 3.521041905729507,
+            "feature_value": 1.402746797273059
           },
           {
-            "feature": "hour_cos",
-            "shap_value": 0.8833818761131232,
-            "feature_value": 0.9376074847228937
+            "feature": "travel_time_prior_zv",
+            "shap_value": -1.6802659113353775,
+            "feature_value": -0.9303842456637011
+          },
+          {
+            "feature": "load_per_item",
+            "shap_value": 1.080916934916134,
+            "feature_value": 1.6011891606815347
           }
         ]
       },
@@ -1829,45 +3186,45 @@
         "order_id": 707187,
         "restaurant_id": 123,
         "actual_minutes": 63.0,
-        "predicted_minutes": 19.37606302729059,
-        "residual_actual_minus_pred": 43.62393697270941,
-        "abs_error": 43.62393697270941,
-        "pi80_low_cqr": 16.318075523912736,
-        "pi80_high_cqr": 22.29577953037627,
+        "predicted_minutes": 19.935812700848057,
+        "residual_actual_minus_pred": 43.06418729915194,
+        "abs_error": 43.06418729915194,
+        "pi80_low_cqr": 14.894908140653323,
+        "pi80_high_cqr": 22.020184929021028,
         "distance_km": 3.3,
         "restaurant_avg_prep_minutes": 7.7,
         "items_count": 1,
         "courier_vehicle": "car",
         "weather": "clear",
         "city_zone": "uptown",
-        "restaurant_train_mean_resid": -0.384613824958886,
+        "restaurant_train_mean_resid": -0.422523574878448,
         "error_category": "missing_feature",
         "taxonomy_reason": "Severe positive delay spike despite normal distance/prep/weather features, pointing to unobserved restaurant-day kitchen backup or courier dispatch delay.",
         "top_shap_contributors": [
           {
             "feature": "restaurant_avg_prep_minutes",
-            "shap_value": -7.392543400106167,
-            "feature_value": -1.504479184127161
+            "shap_value": -4.746707486031953,
+            "feature_value": -1.5041652225392739
           },
           {
             "feature": "travel_time_prior",
-            "shap_value": -2.714845129895131,
-            "feature_value": -0.427929910523029
+            "shap_value": -2.1352799854130637,
+            "feature_value": -0.4218641484504063
+          },
+          {
+            "feature": "prep_x_peak",
+            "shap_value": -2.0664378301299178,
+            "feature_value": -0.1788626711880611
           },
           {
             "feature": "prep_x_items",
-            "shap_value": -1.4320640043255723,
-            "feature_value": -1.1722439109786218
+            "shap_value": -1.1040916337261075,
+            "feature_value": -1.170719341162824
           },
           {
-            "feature": "distance_km",
-            "shap_value": 0.4134776658561153,
-            "feature_value": -0.11708074005113212
-          },
-          {
-            "feature": "hour_cos",
-            "shap_value": 0.40377094849134404,
-            "feature_value": 0.6607604865567699
+            "feature": "travel_time_prior_zv",
+            "shap_value": -0.8089844811155694,
+            "feature_value": -0.5184536191489998
           }
         ]
       },
@@ -1876,45 +3233,45 @@
         "order_id": 707006,
         "restaurant_id": 44,
         "actual_minutes": 14.0,
-        "predicted_minutes": 27.773679777691026,
-        "residual_actual_minus_pred": -13.773679777691026,
-        "abs_error": 13.773679777691026,
-        "pi80_low_cqr": 25.323764672205,
-        "pi80_high_cqr": 32.48570298344088,
+        "predicted_minutes": 26.619697660330147,
+        "residual_actual_minus_pred": -12.619697660330147,
+        "abs_error": 12.619697660330147,
+        "pi80_low_cqr": 24.87342627160588,
+        "pi80_high_cqr": 32.317287271914196,
         "distance_km": 1.9,
         "restaurant_avg_prep_minutes": 21.0,
         "items_count": 1,
         "courier_vehicle": "scooter",
         "weather": "cloudy",
         "city_zone": "midtown",
-        "restaurant_train_mean_resid": 1.5466982703180487,
+        "restaurant_train_mean_resid": 2.009874141628656,
         "error_category": "irreducible_noise",
         "taxonomy_reason": "Moderate-large residual within typical covariate support and no systematic restaurant bias; reflects unobservable order-level stochasticity.",
         "top_shap_contributors": [
           {
             "feature": "restaurant_avg_prep_minutes",
-            "shap_value": 6.293883698324876,
-            "feature_value": 1.7693062151813361
+            "shap_value": 5.543130877784822,
+            "feature_value": 1.7722695116559826
           },
           {
             "feature": "travel_time_prior",
-            "shap_value": -5.402592930991699,
-            "feature_value": -0.815606641165491
+            "shap_value": -4.202422509803206,
+            "feature_value": -0.8094108513617136
           },
           {
-            "feature": "hour_sin_2",
-            "shap_value": -1.4149494962367375,
-            "feature_value": 1.6991396689082845
+            "feature": "prep_x_peak",
+            "shap_value": -1.7227264994056826,
+            "feature_value": -1.2305845797713924
           },
           {
-            "feature": "prep_x_items",
-            "shap_value": -0.9245835257701975,
-            "feature_value": -0.6709676977286477
+            "feature": "travel_time_prior_zv",
+            "shap_value": -1.6794524835012141,
+            "feature_value": -0.9164804734316336
           },
           {
             "feature": "load_per_item",
-            "shap_value": -0.4672504345455793,
-            "feature_value": -0.9955230815136266
+            "shap_value": -0.8206318457301196,
+            "feature_value": -1.0553405640704825
           }
         ]
       },
@@ -1923,139 +3280,139 @@
         "order_id": 707980,
         "restaurant_id": 31,
         "actual_minutes": 18.0,
-        "predicted_minutes": 29.566431656932767,
-        "residual_actual_minus_pred": -11.566431656932767,
-        "abs_error": 11.566431656932767,
-        "pi80_low_cqr": 23.97081918990928,
-        "pi80_high_cqr": 32.54343030461426,
+        "predicted_minutes": 29.017141399987644,
+        "residual_actual_minus_pred": -11.017141399987644,
+        "abs_error": 11.017141399987644,
+        "pi80_low_cqr": 26.12245748557576,
+        "pi80_high_cqr": 34.48100043053451,
         "distance_km": 2.2,
         "restaurant_avg_prep_minutes": 14.7,
         "items_count": 1,
         "courier_vehicle": "bike",
         "weather": "clear",
         "city_zone": "midtown",
-        "restaurant_train_mean_resid": 2.423301676084778,
+        "restaurant_train_mean_resid": 2.179185836841456,
         "error_category": "irreducible_noise",
         "taxonomy_reason": "Moderate-large residual within typical covariate support and no systematic restaurant bias; reflects unobservable order-level stochasticity.",
         "top_shap_contributors": [
           {
             "feature": "travel_time_prior",
-            "shap_value": -2.4736909125662803,
-            "feature_value": -0.3533263934760761
+            "shap_value": -1.6366236580183078,
+            "feature_value": -0.3472856536069828
           },
           {
-            "feature": "prep_x_items",
-            "shap_value": -1.144676114869592,
-            "feature_value": -0.9084143250575829
+            "feature": "prep_x_peak",
+            "shap_value": 1.479820098455084,
+            "feature_value": 0.7772481547967853
           },
           {
-            "feature": "restaurant_avg_prep_minutes",
-            "shap_value": 1.0547602827909568,
-            "feature_value": 0.218565762877311
-          },
-          {
-            "feature": "dow_sin",
-            "shap_value": 0.7364697974255212,
-            "feature_value": -1.375098180600372
+            "feature": "travel_time_prior_zv",
+            "shap_value": -1.0061569420660146,
+            "feature_value": -0.46230581830222023
           },
           {
             "feature": "load_per_item",
-            "shap_value": -0.6486423858384466,
-            "feature_value": -0.9772427870879639
+            "shap_value": -0.9950977006116949,
+            "feature_value": -1.035617948314714
+          },
+          {
+            "feature": "prep_x_items",
+            "shap_value": -0.981601508760543,
+            "feature_value": -0.9065245260551407
           }
         ]
       },
       {
         "rank": 9,
-        "order_id": 707584,
-        "restaurant_id": 128,
-        "actual_minutes": 18.0,
-        "predicted_minutes": 29.296293508133243,
-        "residual_actual_minus_pred": -11.296293508133243,
-        "abs_error": 11.296293508133243,
-        "pi80_low_cqr": 24.98215730841205,
-        "pi80_high_cqr": 32.773128420539855,
-        "distance_km": 3.7,
-        "restaurant_avg_prep_minutes": 6.8,
+        "order_id": 707356,
+        "restaurant_id": 68,
+        "actual_minutes": 20.0,
+        "predicted_minutes": 30.668628746604636,
+        "residual_actual_minus_pred": -10.668628746604636,
+        "abs_error": 10.668628746604636,
+        "pi80_low_cqr": 25.47532627083201,
+        "pi80_high_cqr": 32.949098674791585,
+        "distance_km": 4.1,
+        "restaurant_avg_prep_minutes": 11.9,
         "items_count": 6,
-        "courier_vehicle": "bike",
+        "courier_vehicle": "car",
         "weather": "clear",
         "city_zone": "uptown",
-        "restaurant_train_mean_resid": -0.44745904210505205,
+        "restaurant_train_mean_resid": 0.12332431622484573,
         "error_category": "irreducible_noise",
         "taxonomy_reason": "Moderate-large residual within typical covariate support and no systematic restaurant bias; reflects unobservable order-level stochasticity.",
         "top_shap_contributors": [
           {
             "feature": "restaurant_avg_prep_minutes",
-            "shap_value": -7.906973621592097,
-            "feature_value": -1.7260135344563075
+            "shap_value": -1.378267102561518,
+            "feature_value": -0.4695016222670876
           },
           {
-            "feature": "travel_time_prior",
-            "shap_value": 3.7973735402925146,
-            "feature_value": 0.5741711816072061
-          },
-          {
-            "feature": "dow_sin",
-            "shap_value": 0.894093406985474,
-            "feature_value": -1.375098180600372
-          },
-          {
-            "feature": "hour_cos",
-            "shap_value": 0.8796099294440561,
-            "feature_value": -1.2215307319659021
+            "feature": "prep_x_items",
+            "shap_value": 1.1934605766414046,
+            "feature_value": 1.233453476317096
           },
           {
             "feature": "load_per_item",
-            "shap_value": 0.43493631862487053,
-            "feature_value": 1.1152129830462993
+            "shap_value": 0.9634528909627134,
+            "feature_value": 1.2339879656411554
+          },
+          {
+            "feature": "travel_time_prior",
+            "shap_value": -0.8179527674886055,
+            "feature_value": -0.11027747596924671
+          },
+          {
+            "feature": "courier_trips_completed",
+            "shap_value": -0.19283384749173582,
+            "feature_value": -0.1281873874227677
           }
         ]
       },
       {
         "rank": 10,
-        "order_id": 707396,
-        "restaurant_id": 66,
-        "actual_minutes": 48.0,
-        "predicted_minutes": 36.75093831894711,
-        "residual_actual_minus_pred": 11.249061681052893,
-        "abs_error": 11.249061681052893,
-        "pi80_low_cqr": 30.679566871954574,
-        "pi80_high_cqr": 46.98376592170468,
-        "distance_km": 3.6,
-        "restaurant_avg_prep_minutes": 18.7,
-        "items_count": 3,
+        "order_id": 707798,
+        "restaurant_id": 77,
+        "actual_minutes": 47.0,
+        "predicted_minutes": 36.66121072581268,
+        "residual_actual_minus_pred": 10.33878927418732,
+        "abs_error": 10.33878927418732,
+        "pi80_low_cqr": 35.28779760846808,
+        "pi80_high_cqr": 44.15656074285562,
+        "distance_km": 4.4,
+        "restaurant_avg_prep_minutes": 11.4,
+        "items_count": 2,
         "courier_vehicle": "bike",
-        "weather": "cloudy",
-        "city_zone": "midtown",
-        "restaurant_train_mean_resid": -0.18182168841694826,
+        "weather": "rain",
+        "city_zone": "uptown",
+        "restaurant_train_mean_resid": -0.01633442204478719,
         "error_category": "irreducible_noise",
         "taxonomy_reason": "Moderate-large residual within typical covariate support and no systematic restaurant bias; reflects unobservable order-level stochasticity.",
         "top_shap_contributors": [
           {
-            "feature": "restaurant_avg_prep_minutes",
-            "shap_value": 4.8634822435172875,
-            "feature_value": 1.203162875451295
-          },
-          {
             "feature": "travel_time_prior",
-            "shap_value": 3.835147603055862,
-            "feature_value": 0.5123380099349872
+            "shap_value": 4.203219228860906,
+            "feature_value": 1.0125878652212241
           },
           {
-            "feature": "hour_sin",
-            "shap_value": -1.5243424961524257,
-            "feature_value": -1.0187470289716147
+            "feature": "restaurant_avg_prep_minutes",
+            "shap_value": -2.3453975275434353,
+            "feature_value": -0.5926758603947289
           },
           {
-            "feature": "hour_cos",
-            "shap_value": -1.2641393495764852,
-            "feature_value": 0.2385271067037765
+            "feature": "travel_time_prior_zv",
+            "shap_value": 1.7539715896315757,
+            "feature_value": 1.1186746996931214
           },
           {
-            "feature": "hour_sin_2",
-            "shap_value": -0.8271669092054659,
-            "feature_value": 0.21828593742481858
+            "feature": "distance_x_bad_weather",
+            "shap_value": 1.3041781806116493,
+            "feature_value": 2.279270111262326
+          },
+          {
+            "feature": "is_bad_weather",
+            "shap_value": 1.1085154153549222,
+            "feature_value": 2.1548882159064062
           }
         ]
       }

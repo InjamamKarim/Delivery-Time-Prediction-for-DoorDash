@@ -93,3 +93,48 @@ def test_speed_priors_exclude_impossible_and_engineer_no_leakage():
     assert np.isnan(feats.loc[1, "courier_trips_completed"])  # preserves NaN for pipeline imputer
     assert feats.loc[1, "courier_trips_is_missing"] == 1.0
     assert feats.loc[2, "weather_is_missing"] == 1.0
+
+
+def test_exact_rush_hour_boundaries_and_zone_vehicle_priors():
+    """Lunch [11:00, 14:00), dinner [18:00, 21:00), MCAR weather priors, and zone x vehicle speeds."""
+    from src.features import DeliveryFeatureEngineer, compute_zone_vehicle_speed_priors
+
+    df = pd.DataFrame(
+        {
+            "order_id": [1, 2, 3, 4, 5, 6],
+            "order_placed_at": [
+                "2025-03-01 10:59:00",  # off-peak
+                "2025-03-01 11:00:00",  # lunch peak start
+                "2025-03-01 13:59:00",  # lunch peak end
+                "2025-03-01 17:45:00",  # off-peak (pre-dinner)
+                "2025-03-01 18:00:00",  # dinner peak start
+                "2025-03-01 21:00:00",  # off-peak (post-dinner)
+            ],
+            "restaurant_id": [1, 2, 3, 4, 5, 6],
+            "cuisine": ["pizza"] * 6,
+            "restaurant_avg_prep_minutes": [10.0] * 6,
+            "city_zone": ["downtown", "downtown", "suburbs_south", "suburbs_south", "downtown", "midtown"],
+            "distance_km": [2.0, 2.0, 6.0, 6.0, 2.0, 3.0],
+            "items_count": [2] * 6,
+            "order_subtotal": [25.0] * 6,
+            "courier_vehicle": ["car", "car", "car", "car", "scooter", "bike"],
+            "courier_trips_completed": [100.0, 100.0, np.nan, 200.0, 50.0, 80.0],
+            "weather": ["clear", "rain", np.nan, "heavy_rain", "clear", "clear"],
+            "delivery_minutes": [24.0, 26.0, 30.0, 32.0, 22.0, 28.0],
+        }
+    )
+    X = df.drop(columns=["delivery_minutes"])
+    y = df["delivery_minutes"].to_numpy()
+
+    zv = compute_zone_vehicle_speed_priors(df, max_speed_kmh=40.0)
+    assert zv[("suburbs_south", "car")] > zv[("downtown", "car")]
+
+    fe = DeliveryFeatureEngineer().fit(X, y)
+    feats = fe.transform(X)
+    assert list(feats["is_lunch_peak"]) == [0.0, 1.0, 1.0, 0.0, 0.0, 0.0]
+    assert list(feats["is_dinner_peak"]) == [0.0, 0.0, 0.0, 0.0, 1.0, 0.0]
+    # Missing weather row (index 2) gets empirical train-fold prior P(rain) = 1/5 = 0.2
+    assert np.isclose(feats.loc[2, "is_rain_prob"], 0.2)
+    assert np.isclose(feats.loc[2, "is_heavy_rain_prob"], 0.2)
+    assert np.isfinite(feats.loc[2, "log_courier_trips_imputed"])
+

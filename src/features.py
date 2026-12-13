@@ -1,4 +1,4 @@
-"""Physics-informed, temporal, and interaction feature engineering."""
+"""Physics-informed, spatial-modal, temporal, and interaction feature engineering."""
 
 from __future__ import annotations
 
@@ -10,12 +10,41 @@ from sklearn.base import BaseEstimator, TransformerMixin
 
 from src.config import (
     ADVERSE_WEATHER_VALUES,
+    CITY_ZONES,
+    COURIER_VEHICLES,
+    DINNER_PEAK_END_HOUR,
+    DINNER_PEAK_START_HOUR,
     FALLBACK_VEHICLE_SPEEDS_KMH,
+    LUNCH_PEAK_END_HOUR,
+    LUNCH_PEAK_START_HOUR,
     MAX_URBAN_SPEED_KMH,
     TARGET_COL,
     TIMESTAMP_COL,
 )
 from src.data import detect_impossible_rows
+
+ZONE_VEHICLE_DISTANCE_COLS: List[str] = [
+    f"dist_{zone}_{veh}" for zone in CITY_ZONES for veh in COURIER_VEHICLES
+]
+
+# Parsimonious, mathematically identifiable physics basis for Tier 1 Robust Linear & Quantile models
+PHYSICS_STRUCTURED_COLS: List[str] = [
+    "restaurant_avg_prep_minutes",
+    "prep_x_peak",
+    "items_count",
+    "is_bike",
+    "is_car",
+    *ZONE_VEHICLE_DISTANCE_COLS,
+    "is_rain_prob",
+    "is_heavy_rain_prob",
+    "dist_x_rain",
+    "dist_x_heavy_rain",
+    "is_lunch_peak",
+    "is_dinner_peak",
+    "is_weekend",
+    "peak_x_downtown",
+    "log_courier_trips_imputed",
+]
 
 FEATURE_GROUPS: Dict[str, Dict[str, List[str]]] = {
     "base": {
@@ -35,20 +64,32 @@ FEATURE_GROUPS: Dict[str, Dict[str, List[str]]] = {
             "is_weekend",
             "is_lunch_peak",
             "is_dinner_peak",
+            "is_peak",
+            "peak_x_downtown",
         ],
         "cat": [],
     },
     "physics": {
         "num": [
             "travel_time_prior",
+            "travel_time_prior_zv",
             "prep_ratio",
             "prep_x_items",
+            "prep_x_peak",
             "prep_x_dinner_peak",
         ],
         "cat": [],
     },
     "weather_interaction": {
-        "num": ["is_bad_weather", "distance_x_bad_weather", "weather_is_missing"],
+        "num": [
+            "is_bad_weather",
+            "distance_x_bad_weather",
+            "is_rain_prob",
+            "is_heavy_rain_prob",
+            "dist_x_rain",
+            "dist_x_heavy_rain",
+            "weather_is_missing",
+        ],
         "cat": ["weather"],
     },
     "courier_experience": {
@@ -133,6 +174,57 @@ def compute_vehicle_speed_priors(
     return speeds
 
 
+def compute_zone_vehicle_speed_priors(
+    df: pd.DataFrame,
+    y: Optional[pd.Series | np.ndarray] = None,
+    max_speed_kmh: float = MAX_URBAN_SPEED_KMH,
+    min_cell_count: int = 10,
+) -> Dict[Tuple[str, str], float]:
+    """Estimate leakage-free median travel speed (km/h) per (city_zone, courier_vehicle) cell.
+
+    Uses empirical Bayes shrinkage toward the vehicle-level speed prior for sparse cells.
+    """
+    veh_speeds = compute_vehicle_speed_priors(df, y=y, max_speed_kmh=max_speed_kmh)
+    work = df.copy()
+    if y is not None:
+        work[TARGET_COL] = np.asarray(y, dtype=float)
+    if TARGET_COL not in work.columns or "city_zone" not in work.columns:
+        return {
+            (z, v): veh_speeds.get(v, FALLBACK_VEHICLE_SPEEDS_KMH[v])
+            for z in CITY_ZONES
+            for v in COURIER_VEHICLES
+        }
+
+    impossible_mask = detect_impossible_rows(work, max_speed_kmh=max_speed_kmh)
+    valid = work.loc[~impossible_mask].copy()
+    travel_min = valid[TARGET_COL].astype(float) - valid["restaurant_avg_prep_minutes"].astype(float)
+    valid = valid.loc[travel_min > 0.5].copy()
+    if valid.empty:
+        return {
+            (z, v): veh_speeds.get(v, FALLBACK_VEHICLE_SPEEDS_KMH[v])
+            for z in CITY_ZONES
+            for v in COURIER_VEHICLES
+        }
+
+    valid["travel_speed_kmh"] = valid["distance_km"].astype(float) / (
+        (valid[TARGET_COL].astype(float) - valid["restaurant_avg_prep_minutes"].astype(float)) / 60.0
+    )
+
+    zv_speeds: Dict[Tuple[str, str], float] = {}
+    grouped = valid.groupby(["city_zone", "courier_vehicle"])["travel_speed_kmh"]
+    for (zone, veh), series in grouped:
+        n_cell = len(series)
+        med = float(series.median())
+        prior = veh_speeds.get(str(veh), float(np.median(list(veh_speeds.values()))))
+        if np.isfinite(med) and med > 0:
+            # Smooth shrinkage weight n / (n + min_cell_count) toward vehicle prior
+            w = n_cell / (n_cell + float(min_cell_count))
+            zv_speeds[(str(zone), str(veh))] = float(w * med + (1.0 - w) * prior)
+        else:
+            zv_speeds[(str(zone), str(veh))] = float(prior)
+    return zv_speeds
+
+
 def compute_travel_time_prior(
     df: pd.DataFrame,
     vehicle_speeds_kmh: Dict[str, float],
@@ -152,17 +244,47 @@ def compute_travel_time_prior(
     return (dist / mapped_speed) * 60.0
 
 
+def compute_zone_vehicle_travel_time_prior(
+    df: pd.DataFrame,
+    zone_vehicle_speeds_kmh: Dict[Tuple[str, str], float],
+    vehicle_speeds_kmh: Dict[str, float],
+) -> pd.Series:
+    """Compute spatial-modal physical travel time prior = 60 * distance_km / v(zone, vehicle)."""
+    default_speed = float(np.median(list(vehicle_speeds_kmh.values())))
+    zones = df["city_zone"].astype(str).to_numpy()
+    vehs = df["courier_vehicle"].astype(str).to_numpy()
+    speeds = np.array(
+        [
+            zone_vehicle_speeds_kmh.get((z, v), vehicle_speeds_kmh.get(v, default_speed))
+            for z, v in zip(zones, vehs)
+        ],
+        dtype=float,
+    )
+    if (speeds <= 0).any():
+        raise ValueError("Zone-vehicle speed priors must be strictly positive.")
+    dist = df["distance_km"].astype(float).to_numpy()
+    if (dist <= 0).any():
+        raise ValueError("distance_km must be strictly positive.")
+    return pd.Series((dist / speeds) * 60.0, index=df.index, name="travel_time_prior_zv")
+
+
 def engineer_features(
     df: pd.DataFrame,
     vehicle_speeds_kmh: Optional[Dict[str, float]] = None,
+    zone_vehicle_speeds_kmh: Optional[Dict[Tuple[str, str], float]] = None,
+    weather_priors: Optional[Dict[str, float]] = None,
+    median_log_trips: Optional[float] = None,
 ) -> pd.DataFrame:
-    """Create physics, temporal, missingness, and interaction features from raw order columns."""
+    """Create physics, spatial-modal, temporal, missingness, and interaction features."""
     out = df.copy()
     speeds = vehicle_speeds_kmh or dict(FALLBACK_VEHICLE_SPEEDS_KMH)
+    zv_speeds = zone_vehicle_speeds_kmh or {}
+    w_priors = weather_priors or {"rain": 0.13, "heavy_rain": 0.05}
 
-    # Temporal features (bounded cyclical encodings; no raw timestamp passed to models)
+    # Temporal features (exact step-boundary peak flags + bounded cyclical harmonics)
     dt = pd.to_datetime(out[TIMESTAMP_COL])
-    hour_float = dt.dt.hour + dt.dt.minute / 60.0 + dt.dt.second / 3600.0
+    hour_int = dt.dt.hour
+    hour_float = hour_int + dt.dt.minute / 60.0 + dt.dt.second / 3600.0
     hour_sin, hour_cos = encode_cyclical(hour_float, 24.0)
     hour_sin_2, hour_cos_2 = encode_cyclical(hour_float, 12.0)
     dow_sin, dow_cos = encode_cyclical(dt.dt.dayofweek, 7.0)
@@ -178,36 +300,73 @@ def engineer_features(
     out["month_sin"] = month_sin
     out["month_cos"] = month_cos
     out["is_weekend"] = (dt.dt.dayofweek >= 5).astype(float)
-    out["is_lunch_peak"] = ((hour_float >= 11.5) & (hour_float <= 13.5)).astype(float)
-    out["is_dinner_peak"] = ((hour_float >= 17.5) & (hour_float <= 20.5)).astype(float)
 
-    # Physics features
+    # Exact empirical rush-hour step windows: [11:00, 14:00) and [18:00, 21:00)
+    out["is_lunch_peak"] = (
+        (hour_int >= LUNCH_PEAK_START_HOUR) & (hour_int < LUNCH_PEAK_END_HOUR)
+    ).astype(float)
+    out["is_dinner_peak"] = (
+        (hour_int >= DINNER_PEAK_START_HOUR) & (hour_int < DINNER_PEAK_END_HOUR)
+    ).astype(float)
+    out["is_peak"] = ((out["is_lunch_peak"] == 1.0) | (out["is_dinner_peak"] == 1.0)).astype(float)
+    out["peak_x_downtown"] = out["is_peak"] * (out["city_zone"].astype(str) == "downtown").astype(float)
+
+    # Physics & spatial-modal features
     travel_prior = compute_travel_time_prior(out, speeds)
+    travel_prior_zv = compute_zone_vehicle_travel_time_prior(out, zv_speeds, speeds)
     prep = out["restaurant_avg_prep_minutes"].astype(float)
     items = out["items_count"].astype(float)
     dist = out["distance_km"].astype(float)
 
     out["travel_time_prior"] = travel_prior
-    out["prep_ratio"] = prep / (prep + travel_prior)
+    out["travel_time_prior_zv"] = travel_prior_zv
+    out["prep_ratio"] = prep / (prep + travel_prior_zv)
     out["prep_x_items"] = prep * items
+    out["prep_x_peak"] = prep * out["is_peak"]
     out["prep_x_dinner_peak"] = prep * out["is_dinner_peak"]
 
-    # Weather & missingness (leave missing weather NaN in bad-weather indicator for train-only imputation)
+    # Vehicle intercepts (reference = scooter) & exact zone x vehicle distance basis
+    veh_str = out["courier_vehicle"].astype(str)
+    zone_str = out["city_zone"].astype(str)
+    out["is_bike"] = (veh_str == "bike").astype(float)
+    out["is_car"] = (veh_str == "car").astype(float)
+    for zone in CITY_ZONES:
+        z_mask = zone_str == zone
+        for veh in COURIER_VEHICLES:
+            out[f"dist_{zone}_{veh}"] = dist * (z_mask & (veh_str == veh)).astype(float)
+
+    # Graded weather-distance physics + MCAR Bayes-optimal prior imputation
     weather_raw = out["weather"]
-    out["weather_is_missing"] = weather_raw.isna().astype(float)
+    is_w_miss = weather_raw.isna()
+    out["weather_is_missing"] = is_w_miss.astype(float)
     is_bad = np.where(
-        weather_raw.isna(),
+        is_w_miss,
         np.nan,
         weather_raw.astype(str).isin(ADVERSE_WEATHER_VALUES).astype(float),
     )
     out["is_bad_weather"] = is_bad
     out["distance_x_bad_weather"] = dist * out["is_bad_weather"]
 
-    # Courier experience (preserve NaN so IterativeImputer fits strictly on training folds)
+    p_rain = float(w_priors.get("rain", 0.13))
+    p_hr = float(w_priors.get("heavy_rain", 0.05))
+    is_rain_prob = np.where(is_w_miss, p_rain, (weather_raw.astype(str) == "rain").astype(float))
+    is_hr_prob = np.where(is_w_miss, p_hr, (weather_raw.astype(str) == "heavy_rain").astype(float))
+    out["is_rain_prob"] = is_rain_prob
+    out["is_heavy_rain_prob"] = is_hr_prob
+    out["dist_x_rain"] = dist * is_rain_prob
+    out["dist_x_heavy_rain"] = dist * is_hr_prob
+
+    # Courier experience (preserve NaN in raw columns for pipeline imputer; provide train-fitted imputed log_trips)
     trips = out["courier_trips_completed"].astype(float)
     out["courier_trips_is_missing"] = trips.isna().astype(float)
     log_trips = np.where(trips.isna(), np.nan, np.log1p(np.maximum(trips, 0.0)))
     out["log_courier_trips"] = log_trips
+    fallback_lt = (
+        float(median_log_trips)
+        if median_log_trips is not None and np.isfinite(median_log_trips)
+        else (float(np.nanmedian(log_trips)) if np.isfinite(log_trips).any() else 4.8)
+    )
+    out["log_courier_trips_imputed"] = np.where(np.isnan(log_trips), fallback_lt, log_trips)
     out["load_per_item"] = np.where(trips.isna(), np.nan, items / np.log1p(np.maximum(trips, 0.0) + 1.0))
     out["items_x_log_trips"] = np.where(trips.isna(), np.nan, items * log_trips)
 
@@ -217,7 +376,7 @@ def engineer_features(
 
 
 class DeliveryFeatureEngineer(BaseEstimator, TransformerMixin):
-    """Leakage-free scikit-learn transformer that fits vehicle speed priors on training folds only."""
+    """Leakage-free scikit-learn transformer fitting speeds and MCAR priors on training folds only."""
 
     def __init__(
         self,
@@ -236,8 +395,42 @@ class DeliveryFeatureEngineer(BaseEstimator, TransformerMixin):
             )
         else:
             self.vehicle_speeds_ = dict(FALLBACK_VEHICLE_SPEEDS_KMH)
+
+        if y is not None:
+            self.zone_vehicle_speeds_ = compute_zone_vehicle_speed_priors(
+                X, y=y, max_speed_kmh=self.max_speed_kmh
+            )
+        else:
+            self.zone_vehicle_speeds_ = {}
+
+        # Empirical MCAR weather priors strictly from training fold
+        w_obs = X["weather"].dropna().astype(str)
+        if len(w_obs) > 0:
+            self.weather_priors_ = {
+                "rain": float((w_obs == "rain").mean()),
+                "heavy_rain": float((w_obs == "heavy_rain").mean()),
+            }
+        else:
+            self.weather_priors_ = {"rain": 0.13, "heavy_rain": 0.05}
+
+        # Median log1p(courier_trips_completed) strictly from training fold
+        trips_obs = X["courier_trips_completed"].dropna().astype(float)
+        self.median_log_trips_ = (
+            float(np.median(np.log1p(np.maximum(trips_obs, 0.0))))
+            if len(trips_obs) > 0
+            else 4.8
+        )
         return self
 
     def transform(self, X: pd.DataFrame) -> pd.DataFrame:
         speeds = getattr(self, "vehicle_speeds_", self.vehicle_speeds or FALLBACK_VEHICLE_SPEEDS_KMH)
-        return engineer_features(X, vehicle_speeds_kmh=speeds)
+        zv_speeds = getattr(self, "zone_vehicle_speeds_", {})
+        w_priors = getattr(self, "weather_priors_", {"rain": 0.13, "heavy_rain": 0.05})
+        med_lt = getattr(self, "median_log_trips_", 4.8)
+        return engineer_features(
+            X,
+            vehicle_speeds_kmh=speeds,
+            zone_vehicle_speeds_kmh=zv_speeds,
+            weather_priors=w_priors,
+            median_log_trips=med_lt,
+        )

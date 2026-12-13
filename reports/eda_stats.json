@@ -1135,6 +1135,175 @@
       }
     },
     "zone_interaction_r2": 0.3426510270422164,
+    "zone_vehicle_median_speed_kmh": {
+      "downtown": {
+        "bike": 8.05,
+        "car": 8.81,
+        "scooter": 9.62
+      },
+      "midtown": {
+        "bike": 9.51,
+        "car": 13.04,
+        "scooter": 11.25
+      },
+      "suburbs_north": {
+        "bike": 10.33,
+        "car": 17.65,
+        "scooter": 14.14
+      },
+      "suburbs_south": {
+        "bike": 10.68,
+        "car": 17.86,
+        "scooter": 15.27
+      },
+      "uptown": {
+        "bike": 9.89,
+        "car": 14.79,
+        "scooter": 12.55
+      }
+    },
+    "half_hour_rush_profile": {
+      "10.0": {
+        "count": 129,
+        "mean": 0.43,
+        "median": -0.01
+      },
+      "10.5": {
+        "count": 115,
+        "mean": -0.38,
+        "median": -0.49
+      },
+      "11.0": {
+        "count": 298,
+        "mean": 3.43,
+        "median": 3.16
+      },
+      "11.5": {
+        "count": 323,
+        "mean": 3.02,
+        "median": 2.68
+      },
+      "12.0": {
+        "count": 469,
+        "mean": 3.76,
+        "median": 3.2
+      },
+      "12.5": {
+        "count": 468,
+        "mean": 3.28,
+        "median": 3.21
+      },
+      "13.0": {
+        "count": 399,
+        "mean": 3.52,
+        "median": 3.03
+      },
+      "13.5": {
+        "count": 381,
+        "mean": 3.62,
+        "median": 3.29
+      },
+      "14.0": {
+        "count": 159,
+        "mean": 0.42,
+        "median": -0.58
+      },
+      "14.5": {
+        "count": 163,
+        "mean": 0.1,
+        "median": 0.61
+      },
+      "15.0": {
+        "count": 119,
+        "mean": 0.07,
+        "median": 0.23
+      },
+      "15.5": {
+        "count": 124,
+        "mean": 0.24,
+        "median": 0.83
+      },
+      "16.0": {
+        "count": 159,
+        "mean": 0.69,
+        "median": 0.66
+      },
+      "16.5": {
+        "count": 173,
+        "mean": 0.05,
+        "median": -0.09
+      },
+      "17.0": {
+        "count": 310,
+        "mean": 0.48,
+        "median": -0.12
+      },
+      "17.5": {
+        "count": 356,
+        "mean": 0.19,
+        "median": 0.21
+      },
+      "18.0": {
+        "count": 547,
+        "mean": 3.62,
+        "median": 2.61
+      },
+      "18.5": {
+        "count": 479,
+        "mean": 3.68,
+        "median": 2.85
+      },
+      "19.0": {
+        "count": 544,
+        "mean": 3.89,
+        "median": 2.93
+      },
+      "19.5": {
+        "count": 519,
+        "mean": 3.28,
+        "median": 3.48
+      },
+      "20.0": {
+        "count": 339,
+        "mean": 3.17,
+        "median": 2.62
+      },
+      "20.5": {
+        "count": 406,
+        "mean": 3.1,
+        "median": 2.47
+      },
+      "21.0": {
+        "count": 243,
+        "mean": 0.75,
+        "median": 0.07
+      },
+      "21.5": {
+        "count": 241,
+        "mean": 1.22,
+        "median": -0.14
+      },
+      "22.0": {
+        "count": 175,
+        "mean": 0.24,
+        "median": -0.03
+      },
+      "22.5": {
+        "count": 172,
+        "mean": -0.22,
+        "median": 0.33
+      },
+      "23.0": {
+        "count": 65,
+        "mean": 0.05,
+        "median": 0.73
+      },
+      "23.5": {
+        "count": 79,
+        "mean": -0.1,
+        "median": -0.49
+      }
+    },
     "harmonic_2nd_order_r2": 0.00871311391759666,
     "harmonic_2nd_order_f_stat": 37.048297394313416,
     "harmonic_2nd_order_p": 9.652880982901535e-17,
@@ -1143,6 +1312,15 @@
     "prep_max_unique_per_restaurant": 1,
     "restaurant_residual_anova_f": 4.81057638120004,
     "restaurant_residual_anova_p": 3.4958913865323923e-75,
+    "controlled_restaurant_residual_anova_f": 0.9942568043612938,
+    "controlled_restaurant_residual_anova_p": 0.5057888212694169,
+    "controlled_restaurant_mar_jun_vs_aug_r": -0.02794768660811126,
+    "controlled_restaurant_mar_jun_vs_aug_p": 0.7257308037883384,
+    "fast_tail_audit": {
+      "true_physical_impossibility_count": 0,
+      "below_mean_prep_lower_bound_count": 46,
+      "interpretation": "Zero rows violate hard travel-only physical speed (>60 km/h). The 46 rows below avg_prep + dist/40kmh are fast-tail realizations where actual prep beat the kitchen's static historical mean, not sensor errors."
+    },
     "monthly_residual_drift": {
       "3": {
         "count": 1384,

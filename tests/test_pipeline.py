@@ -147,3 +147,40 @@ def test_cqr_quantiles_monotonic_and_calibrated():
     assert (q_df["q_0.5"] <= q_df["q_0.8"]).all()
     assert (q_df["q_0.8"] <= q_df["q_0.9"]).all()
     assert (q_df["pi80_low_cqr"] <= q_df["pi80_high_cqr"]).all()
+
+
+def test_tiered_physics_huber_hybrid_and_mondrian_cqr():
+    """Tier 1 Physics-Huber, Tier 3 Hybrid, and Linear Mondrian CQR must beat baseline and stay monotonic."""
+    from src.pipeline import (
+        build_hybrid_physics_gbdt_pipeline,
+        build_physics_huber_pipeline,
+    )
+
+    df = _make_synthetic_orders(280, seed=29)
+    tr, cal, te = df.iloc[:160], df.iloc[160:220], df.iloc[220:]
+    X_tr, y_tr = tr.drop(columns=["delivery_minutes"]), tr["delivery_minutes"].to_numpy()
+    X_cal, y_cal = cal.drop(columns=["delivery_minutes"]), cal["delivery_minutes"].to_numpy()
+    X_te, y_te = te.drop(columns=["delivery_minutes"]), te["delivery_minutes"].to_numpy()
+
+    base_mae = np.mean(np.abs(y_te - np.mean(y_tr)))
+
+    huber = build_physics_huber_pipeline().fit(X_tr, y_tr)
+    huber_mae = np.mean(np.abs(y_te - huber.predict(X_te)))
+    assert huber_mae < base_mae
+
+    hybrid = build_hybrid_physics_gbdt_pipeline(res_max_iter=30, res_min_samples_leaf=10).fit(X_tr, y_tr)
+    hybrid_mae = np.mean(np.abs(y_te - hybrid.predict(X_te)))
+    assert hybrid_mae < base_mae
+
+    cqr = ConformalQuantilePredictor(
+        quantiles=(0.1, 0.5, 0.75, 0.8, 0.9),
+        backend="linear_quantile",
+    )
+    cqr.fit(X_tr, y_tr)
+    adjs = cqr.calibrate_mondrian_cqr(X_cal, y_cal, alpha=0.2)
+    assert set(adjs.keys()).issubset({"clear_or_cloudy", "adverse_or_missing"})
+    q_df = cqr.predict_quantiles(X_te, apply_cqr=True)
+    assert "pi80_low_mondrian" in q_df.columns and "pi80_high_mondrian" in q_df.columns
+    assert (q_df["pi80_low_mondrian"] <= q_df["pi80_high_mondrian"]).all()
+    assert (q_df["q_0.5"] <= q_df["q_0.75"]).all() and (q_df["q_0.75"] <= q_df["q_0.8"]).all()
+
